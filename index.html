@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d18">
+<title>سر حجر | آثار مصر المنسية (مشروع تخرج)</title>
+<meta name="description" content="موقع عربي تفاعلي عن آثار مصر المنسية: خريطة، رحلة عبر الزمن، تحدي أسئلة ورحلة كنز، وكل معلومة معاها مصدرها. مشروع تخرج.">
+<meta property="og:title" content="سر حجر | آثار مصر المنسية (مشروع تخرج)">
+<meta property="og:description" content="موقع عربي تفاعلي عن آثار مصر المنسية: خريطة، رحلة عبر الزمن، تحدي أسئلة ورحلة كنز، وكل معلومة معاها مصدرها. مشروع تخرج.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<style>
+:root{--night:#050d18;--deep:#0a2233;--tq:#19c3bd;--tq2:#7fe6df;--gold:#f2c14e;--gold2:#ffe39a;--ink:#eaf4f2;--mut:#9fb9bd;--glass:rgba(255,255,255,.06);--line:rgba(242,193,78,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#10405a 0,transparent 60%),radial-gradient(900px 600px at 0% 40%,#0b3a3d 0,transparent 55%),var(--night);background-attachment:fixed;color:var(--ink);line-height:1.85;font-size:17px;overflow-x:hidden}
+a{color:var(--tq2)}
+h1,h2,h3{line-height:1.3}
+/* stars */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.st{position:absolute;inset:0;background-repeat:repeat;opacity:.7}
+.s1{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffe9b0,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 190px,#cdf,transparent);background-size:260px 230px;animation:tw 5s ease-in-out infinite}
+.s2{background-image:radial-gradient(1px 1px at 50px 90px,#fff,transparent),radial-gradient(2px 2px at 140px 20px,#ffe9b0,transparent),radial-gradient(1px 1px at 200px 150px,#fff,transparent);background-size:310px 270px;animation:tw 7s ease-in-out -2s infinite}
+.s3{background-image:radial-gradient(1px 1px at 70px 40px,#9ff,transparent),radial-gradient(1.5px 1.5px at 180px 110px,#fff,transparent);background-size:370px 320px;animation:tw 9s ease-in-out -4s infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
+#prog{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--tq));z-index:60;box-shadow:0 0 10px var(--gold)}
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 4vw;}
+.top::before{content:"";position:absolute;inset:0;z-index:-2;opacity:0;background:rgba(5,13,24,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:opacity .3s}
+body.scrolled .top::before,body:not(.v-home) .top::before{opacity:1}
+.brand{font-size:1.7rem;font-weight:800;text-decoration:none;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-inline-end:auto;text-shadow:0 0 24px rgba(242,193,78,.35)}
+.bagpill{display:flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none}
+.bagpill .gl{width:26px;height:26px}
+.badge{background:var(--gold);color:var(--night);border-radius:20px;padding:0 8px;font-size:.8rem;font-weight:700}
+.menubtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.menubtn i{display:block;width:20px;height:2px;background:var(--gold);transition:transform .3s,opacity .3s}
+body.menu-open .menubtn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .menubtn i:nth-child(2){opacity:0}
+body.menu-open .menubtn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav{position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 500px at 50% 0,#12485f 0,rgba(5,13,24,.97) 70%);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:80px 10vw 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:auto}
+body.menu-open nav{opacity:1;visibility:visible}
+body.menu-open{overflow:hidden}
+nav a{color:var(--ink);text-decoration:none;font-size:1.9rem;font-weight:800;padding:2px 0;opacity:0;transform:translateX(30px);transition:opacity .4s,transform .4s,color .2s}
+nav a .badge{font-size:.9rem;vertical-align:middle}
+body.menu-open nav a{opacity:1;transform:none}
+body.menu-open nav a:nth-child(2){transition-delay:.04s}body.menu-open nav a:nth-child(3){transition-delay:.08s}body.menu-open nav a:nth-child(4){transition-delay:.12s}body.menu-open nav a:nth-child(5){transition-delay:.16s}body.menu-open nav a:nth-child(6){transition-delay:.2s}body.menu-open nav a:nth-child(7){transition-delay:.24s}body.menu-open nav a:nth-child(8){transition-delay:.28s}body.menu-open nav a:nth-child(9){transition-delay:.32s}body.menu-open nav a:nth-child(10){transition-delay:.36s}
+nav a.active{color:var(--gold)}nav a:hover{color:var(--gold2)}
+.top>*:not(nav){position:relative;z-index:2}
+@media(min-width:1000px){
+ .menubtn{display:none}
+ nav{position:static;z-index:auto;background:none;flex-direction:row;padding:0;opacity:1;visibility:visible;gap:4px;overflow:visible;flex-wrap:wrap;justify-content:flex-end;max-width:none}
+ nav a{font-size:.9rem;font-weight:600;opacity:1;transform:none;padding:4px 9px;white-space:nowrap;border-radius:20px;transition:background .2s,color .2s}
+ nav a.active{background:rgba(242,193,78,.16)}nav a:hover{background:rgba(242,193,78,.1)}
+ .top{flex-wrap:nowrap}.brand{margin-inline-end:0}.top .bagpill{display:none}
+ body.menu-open{overflow:auto}
+}
+/* layout */
+main{position:relative;z-index:1;outline:none;padding:0 0 70px}
+body:not(.v-home) main{padding-top:84px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 5vw}
+footer{position:relative;z-index:1;text-align:center;padding:28px 5vw;color:var(--mut);border-top:1px solid var(--line);font-size:.9rem}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:90px 6vw 150px}
+.sun{position:absolute;left:50%;top:44%;width:min(80vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.95) 0,rgba(242,193,78,.55) 18%,rgba(242,193,78,.12) 45%,transparent 68%);filter:blur(2px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.ring{position:absolute;left:50%;top:44%;width:min(120vw,820px);transform:translate(-50%,-50%);animation:spin 90s linear infinite;opacity:.8}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%;min-height:200px}
+.hero-in{position:relative;z-index:3;max-width:900px}
+.kick{display:inline-block;margin:0 0 10px;padding:3px 16px;border:1px solid var(--line);border-radius:30px;color:var(--gold2);font-size:.9rem;background:rgba(5,13,24,.45);letter-spacing:.04em;animation:up .9s both}
+.hero h1{margin:0;font-size:clamp(4.6rem,24vw,10.5rem);font-weight:900;line-height:1.35;padding-bottom:.05em;background:linear-gradient(100deg,#fff2c4 0,var(--gold) 35%,#fff2c4 50%,var(--gold) 65%,#b9801f 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(242,193,78,.45));animation:up 1s .1s both,shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.tag1{margin:6px 0 4px;font-size:clamp(1.3rem,5.5vw,2rem);font-weight:700;color:#fff;text-shadow:0 2px 20px #000;animation:up 1s .25s both}
+.tag2{margin:0 auto;max-width:34em;color:#d6e6e6;font-size:clamp(1rem,3.8vw,1.15rem);text-shadow:0 2px 14px #000;animation:up 1s .4s both}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 0;animation:up 1s .55s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.floaters .fl{position:absolute;color:var(--gold);opacity:.4;animation:float 8s ease-in-out infinite}
+.fl .gl{width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(242,193,78,.8))}
+.f0{width:54px;height:54px;top:16%;right:8%}.f1{width:44px;height:44px;top:30%;left:7%;animation-delay:-2s!important}.f2{width:58px;height:58px;top:56%;right:5%;animation-delay:-4s!important}.f3{width:48px;height:48px;top:12%;left:24%;animation-delay:-1s!important}.f4{width:40px;height:40px;top:62%;left:10%;animation-delay:-5s!important}.f5{width:50px;height:50px;top:20%;right:30%;animation-delay:-3s!important}.f6{width:36px;height:36px;top:44%;left:30%;animation-delay:-6s!important;opacity:.22}.f7{width:36px;height:36px;top:40%;right:22%;animation-delay:-7s!important;opacity:.22}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+.scrollcue{position:absolute;z-index:4;bottom:84px;left:50%;transform:translateX(-50%);background:none;border:0;color:var(--gold);font-size:2.4rem;line-height:1;padding:0 12px;cursor:pointer;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+/* buttons / inputs */
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.2)}
+option{background:#0a2233;color:#fff}
+input[type=search]{flex:1;min-width:200px}
+button,.btn{background:linear-gradient(135deg,var(--tq),#0d8f8c);color:#04202a;font-weight:700;border:0;cursor:pointer;text-decoration:none;display:inline-block;border-radius:30px;padding:11px 22px;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 6px 20px rgba(25,195,189,.25)}
+button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(25,195,189,.4)}
+button:active,.btn:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+.btn.gold,button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 6px 24px rgba(242,193,78,.35)}
+.btn.gold:hover{box-shadow:0 10px 32px rgba(242,193,78,.55)}
+.btn.line,button.ghost{background:rgba(255,255,255,.05);color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+button.ghost:hover,.btn.line:hover{background:rgba(242,193,78,.14);box-shadow:none}
+button.sm{padding:3px 14px;font-size:.9rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+/* headings */
+.phead{display:flex;align-items:center;gap:14px;margin:6px 0 18px}
+.big-gl{width:clamp(44px,12vw,70px);height:clamp(44px,12vw,70px);color:var(--gold);flex:none;filter:drop-shadow(0 0 12px rgba(242,193,78,.7));animation:float 7s ease-in-out infinite}
+.panel h1,.phead h1{margin:0;font-size:clamp(2.2rem,9vw,4rem);font-weight:900;background:linear-gradient(100deg,#fff 10%,var(--gold2) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel h2{font-size:1.5rem;color:var(--gold2)}
+h2.sec{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:900;margin:44px 0 16px;color:#fff;position:relative;padding-inline-start:18px}
+h2.sec::before{content:"";position:absolute;inset-inline-start:0;top:.25em;bottom:.25em;width:6px;border-radius:4px;background:linear-gradient(var(--gold),var(--tq));box-shadow:0 0 14px var(--gold)}
+.meta{color:var(--mut);font-size:.95rem}
+.empty{padding:34px;text-align:center;color:var(--mut)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-70px;position:relative;z-index:5}
+.stat{text-align:center;padding:18px 8px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat .count{display:block;font-size:clamp(2.4rem,10vw,3.6rem);font-weight:900;line-height:1.1;color:var(--gold);text-shadow:0 0 22px rgba(242,193,78,.5)}
+.stat small{color:var(--mut);font-size:.95rem}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+/* doors */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;min-height:140px;padding:16px;border-radius:24px;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;background:linear-gradient(155deg,rgba(25,195,189,.2),rgba(10,34,51,.85) 60%);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.tile .gl{width:46px;height:46px;color:var(--gold);transition:transform .4s;filter:drop-shadow(0 0 8px rgba(242,193,78,.6))}
+.tile::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;left:-40px;top:-40px;background:radial-gradient(circle,rgba(242,193,78,.35),transparent 70%);opacity:0;transition:opacity .4s}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(242,193,78,.25)}
+.tile:hover .gl{transform:scale(1.2) rotate(-8deg)}.tile:hover::after{opacity:1}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,1fr)}.tile{min-height:170px}}
+/* potd */
+.potd{margin:28px auto;padding:30px 24px!important;border-radius:28px;background:linear-gradient(135deg,rgba(242,193,78,.2),rgba(25,195,189,.12));border:1px solid var(--gold);box-shadow:0 0 40px rgba(242,193,78,.15),inset 0 0 40px rgba(242,193,78,.06);position:relative;overflow:hidden}
+.potd::before{content:"";position:absolute;inset:-60% -20%;background:conic-gradient(from 0deg,transparent,rgba(242,193,78,.12),transparent 30%);animation:spin2 12s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.potd>*{position:relative}.potd h2{font-size:clamp(1.8rem,7vw,2.8rem)!important;margin:6px 0!important}.potd h2 a{color:#fff;text-decoration:none}
+.tag{display:inline-block;background:rgba(242,193,78,.16);border:1px solid var(--line);color:var(--gold2);border-radius:20px;padding:0 12px;font-size:.85rem;margin-inline-end:6px}
+/* place cards */
+.grid{display:grid;grid-template-columns:1fr;gap:18px;counter-reset:pc}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{--c1:#19c3bd;position:relative;overflow:hidden;counter-increment:pc;display:flex;flex-direction:column;gap:8px;padding:22px 20px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(25,195,189,.2),rgba(7,22,34,.92) 62%);background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 26%,transparent),rgba(7,22,34,.92) 62%);transition:transform .35s,box-shadow .35s,border-color .35s}
+.card.r1{--c1:#f2c14e}.card.r2{--c1:#e07a5f}.card.r3{--c1:#8fb8ff}
+.card::before{content:counter(pc,decimal-leading-zero);position:absolute;inset-inline-end:14px;top:-6px;font-size:5.5rem;font-weight:900;color:var(--c1);opacity:.14;line-height:1;pointer-events:none}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);border-color:var(--c1);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 30px color-mix(in srgb,var(--c1) 35%,transparent)}
+.card h3{margin:0;font-size:1.5rem;position:relative}.card h3 a{color:#fff;text-decoration:none}
+.card p{margin:4px 0;color:#d3e4e4;position:relative}
+.card .btn,.card button{position:relative}
+/* map */
+.region{margin:26px 0;padding:0 0 4px}
+.region h2{display:flex;align-items:center;gap:10px;font-size:1.7rem}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;font-weight:800;font-size:.95rem;box-shadow:0 0 14px rgba(242,193,78,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;flex-direction:column;padding:10px 18px;border-radius:18px;color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:transform .25s,background .25s,box-shadow .25s}
+.chip small{color:var(--mut);font-weight:400}.chip:hover{transform:translateY(-4px) scale(1.03);background:rgba(242,193,78,.16);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+/* timeline */
+.machine{padding:22px;border-radius:26px;margin-bottom:30px;background:linear-gradient(145deg,rgba(25,195,189,.18),rgba(10,34,51,.7));border:1px solid var(--tq);box-shadow:0 0 36px rgba(25,195,189,.15)}
+.machine h2{margin-top:0}.machine input[type=number]{width:130px}
+.tl{list-style:none;margin:0;padding:0;position:relative;padding-inline-start:30px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:0;bottom:0;width:3px;border-radius:3px;background:linear-gradient(var(--gold),var(--tq),transparent)}
+.tl-item{position:relative;display:block;padding:0 0 30px}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-30px;top:10px;width:19px;height:19px;border-radius:50%;background:var(--night);border:3px solid var(--gold);box-shadow:0 0 16px var(--gold)}
+.tl-year{display:block;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;color:var(--gold);text-shadow:0 0 18px rgba(242,193,78,.45);line-height:1.2}
+.tl-year em{font-size:.9rem;color:var(--mut);font-weight:400}
+.tl-item>div{padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tl-item strong{font-size:1.15rem;color:#fff}.tl-item p{margin:4px 0}
+/* site detail */
+.site .back{display:inline-block;margin-top:8px;text-decoration:none;color:var(--gold2)}
+.site .phead h1{font-size:clamp(2.2rem,9vw,4.2rem)}
+.facts{list-style:none;counter-reset:f;margin:0;padding:0;display:grid;gap:10px}
+.facts li{counter-increment:f;position:relative;padding:12px 56px 12px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.facts li::before{content:counter(f);position:absolute;inset-inline-start:auto;right:12px;top:10px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;font-weight:800;display:flex;align-items:center;justify-content:center}
+.evs{padding-inline-start:20px}
+.srcs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.srcs li a{display:inline-block;padding:4px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(25,195,189,.1);text-decoration:none}
+.warn{background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.5);color:#ffe3a0;padding:12px 16px;border-radius:16px}
+.ok{background:rgba(60,200,120,.14);border:1px solid rgba(80,220,140,.5);color:#bff3d2;padding:12px 16px;border-radius:16px;margin-top:12px}
+.err{color:#ff9a8f;margin-top:4px}
+/* secrets */
+.fact{font-size:clamp(1.5rem,6.5vw,2.6rem);font-weight:800;line-height:1.5;color:#fff;margin:20px 0;animation:up .6s both}
+#factbox{padding:26px 22px;border-radius:30px;background:linear-gradient(150deg,rgba(242,193,78,.14),rgba(10,34,51,.6));border:1px solid var(--line)}
+/* quiz */
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--tq));border-radius:8px;transition:width .6s;box-shadow:0 0 12px var(--gold)}
+.qq{font-size:clamp(1.5rem,6vw,2.3rem);color:#fff!important;font-weight:800}
+.opt{display:block;width:100%;text-align:start;margin:10px 0;padding:15px 20px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-weight:600}
+.opt:hover:not(:disabled){background:rgba(242,193,78,.15);border-color:var(--gold);transform:translateX(-6px);box-shadow:none}
+.opt.right{background:rgba(60,200,120,.25);border-color:#4be08a;color:#fff;opacity:1;animation:pop .5s}
+.opt.wrong{background:rgba(230,80,70,.25);border-color:#ff6b5e;color:#fff;opacity:1;animation:shake .45s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+/* hunt */
+.riddle{padding:18px;border-radius:24px;margin:14px 0;background:linear-gradient(160deg,rgba(242,193,78,.1),rgba(7,22,34,.8));border:1px dashed var(--gold)}
+.riddle select{flex:1;min-width:160px}
+.res{margin:6px 0 0;min-height:1.2em}
+/* mystery card */
+.mcard{display:block;width:100%;max-width:440px;min-height:300px;border-radius:30px;padding:26px;margin:14px auto}
+.mcard.back{position:relative;overflow:hidden;color:var(--gold);font-size:2rem;font-weight:900;text-align:center;border:2px solid var(--gold);background:repeating-linear-gradient(45deg,#08202e,#08202e 14px,#0d3b4d 14px,#0d3b4d 28px);box-shadow:0 0 40px rgba(242,193,78,.25);animation:float 6s ease-in-out infinite}
+.mcard.back::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,227,154,.35) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s linear infinite}
+.mcard.back span{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.mg{width:84px;height:84px;filter:drop-shadow(0 0 14px var(--gold))}
+.mcard.back small{display:block;color:#fff;font-size:1rem;font-weight:400;position:relative;z-index:1;margin-top:10px}
+.mcard.open{background:linear-gradient(160deg,rgba(242,193,78,.25),rgba(10,34,51,.95));border:2px solid var(--gold);box-shadow:0 0 50px rgba(242,193,78,.3);animation:flip .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+.mcard.open h2{font-size:2rem;margin:10px 0}.mcard.open h2 a{color:#fff}
+@keyframes flip{from{transform:perspective(900px) rotateY(90deg) scale(.85);opacity:0}to{transform:perspective(900px) rotateY(0) scale(1);opacity:1}}
+/* sayings */
+.pgrid{display:grid;gap:12px}
+.pcard{border-radius:22px;padding:6px 14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.pcard:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(242,193,78,.18)}
+.ptoggle{width:100%;text-align:start;background:transparent;color:#fff;font-size:clamp(1.25rem,5vw,1.7rem);font-weight:800;border:0;box-shadow:none;border-radius:16px;padding:12px 4px}
+.ptoggle:hover{box-shadow:none;transform:none;color:var(--gold2)}
+.pbody:not([hidden]){animation:up .45s both}
+/* bag */
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0}
+.score .big{font-size:clamp(4rem,20vw,7rem);font-weight:900;line-height:1;color:var(--gold);text-shadow:0 0 32px rgba(242,193,78,.6)}
+.rank{padding:8px 22px;border-radius:30px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;font-weight:800;font-size:1.2rem;box-shadow:0 0 26px rgba(242,193,78,.45)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge2{display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-radius:22px;text-align:center;border:1.5px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:var(--mut);filter:grayscale(1);opacity:.7}
+.badge2 small{font-size:.82rem}
+.badge2.got{filter:none;opacity:1;border:1.5px solid var(--gold);color:#fff;background:linear-gradient(160deg,rgba(242,193,78,.25),rgba(7,22,34,.8));box-shadow:0 0 28px rgba(242,193,78,.3)}
+.badge2.got strong{color:var(--gold2)}
+.route{list-style:none;padding:0;margin:0;position:relative}
+.rgroup{margin:14px 0;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rgroup>strong{font-size:1.25rem;color:var(--gold2)}.rgroup ul{list-style:none;padding:0;margin:8px 0 0}
+.rgroup li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+/* forms */
+label{display:block;margin:14px 0 4px;font-weight:700;color:var(--gold2)}
+form input,form textarea,form select{width:100%}
+/* motion */
+.rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms),border-color .35s,box-shadow .35s,background .25s}
+.rv.in{opacity:1;transform:none}
+.card.rv.in:hover{transform:translateY(-8px) rotate(-.4deg);transition-delay:0ms}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(max-width:420px){body{font-size:16px}.hero{padding-bottom:130px}}
+
+.card>div:last-child{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.card .btn,.card button{padding:8px 16px;font-size:.95rem}
+.stats{margin-top:-60px}
+.res .ok,.res .err{display:block;margin:8px 0 0}
+.res .ok{padding:8px 14px}
+.panel h1,.phead h1{line-height:1.55;padding-bottom:.08em}
+.hero h1{padding-bottom:.12em}
+#sf{padding:0}
+.panel>form#sf,.panel>#msg,.panel>#sl{box-sizing:border-box}
+
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
+<div id="prog" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#/" id="brand"></a>
+  <a class="bagpill" href="#/bag" aria-label="حقيبتي"><svg class="gl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h32l-3 24H11zM16 18v-4a8 8 0 0116 0v4"/></svg><span id="tabCount" class="badge">0</span></a>
+  <button type="button" id="menuBtn" class="menubtn" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav>
+    <a href="#/" data-nav="home">الرئيسية</a>
+    <a href="#/map" data-nav="map">خريطة الأسرار</a>
+    <a href="#/time" data-nav="time">رحلة عبر الزمن</a>
+    <a href="#/secrets" data-nav="secrets">أسرار الحجر</a>
+    <a href="#/quiz" data-nav="quiz">تحدّي الحارس</a>
+    <a href="#/hunt" data-nav="hunt">رحلة الكنز</a>
+    <a href="#/ask" data-nav="ask">اسأل الحجر</a>
+    <a href="#/sayings" data-nav="sayings">حِكَم الأولين</a>
+    <a href="#/bag" data-nav="bag">حقيبتي <span id="savedCount" class="badge">0</span></a>
+    <a href="#/suggest" data-nav="suggest">شاركينا سر</a>
+    <a href="#/about" data-nav="about">عن المشروع</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer><span id="foot"></span></footer>
+<script>
+// غيّري اسم الموقع من هنا فقط
+window.SITE_CONFIG = {
+  name: "سر حجر",
+  tagline: "آثار مصر اللي ما حدش شافها",
+  intro: "أسرار حجرية في أرض مصر: أماكن قليل اللي يعرفها، وكل معلومة ليها مصدر. اكتشفي، العبي، واجمعي نقاط."
+};
+
+</script>
+<script>
+// ===== سر حجر: كل المعلومات هنا. كل معلومة ليها مصدر، واللي مش مؤكد مكتوب جنبه "غير مؤكد". =====
+window.REGIONS = ["القاهرة", "جنوب القاهرة", "مصر الوسطى", "الواحات والصحراء الغربية"];
+
+window.SITES = [
+  {
+    id: "beit-el-kritliyya", name: "بيت الكريتلية (متحف جاير أندرسون)", area: "السيدة زينب، ملاصق لجامع أحمد بن طولون", region: "القاهرة",
+    period: "عثماني", type: "بيت", year: "1540م و1632م (بيتين متصلين)", mapQuery: "Gayer-Anderson Museum Cairo",
+    summary: "بيتين قديمين متصلين بجسر، اتحولوا لمتحف. من أمثلة العمارة المنزلية القديمة في القاهرة.",
+    fun: "بيت الكريتلية في الحقيقة بيتين قديمين اتوصّلوا بجسر.",
+    clue: "أنا بيتين اتجمعوا بجسر، وضابط إنجليزي سكنني من 1935 لـ 1942. أنا مين؟",
+    facts: [
+      "البيت مكوّن من بيتين: الأول اتبنى سنة 947 هـ / 1540م على يد عبد القادر الحداد، والتاني سنة 1041 هـ / 1632م على يد الحاج محمد بن الحاج سالم بن جلمان الجزار.",
+      "في وقت غير معروف اتوصّل البيتين بجسر.",
+      "اسم «الكريتلية» جاي من عيلة من جزيرة كريت سكنت البيتين من سنة 1834.",
+      "من 1935 لـ 1942 عاش فيه الميجور جاير أندرسون باشا بتصريح خاص من الحكومة المصرية، وفرشه بأسلوب عربي إسلامي."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - متحف جاير أندرسون", u: "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum/" },
+      { t: "الجمعية الأمريكية للعملات - مقدمة عن جاير أندرسون", u: "https://www.numismatics.org/dpubs/islamic/ga/GayerAndersonIntro_EN.html" },
+      { t: "Egypt Exploration Society", u: "https://www.ees.ac.uk/resource/gayer-anderson-museum--bayt-el-kiridliya-.html" }
+    ],
+    unverified: "مواعيد الزيارة وسعر التذكرة غير مؤكدة. اتأكدي من المصدر الرسمي قبل ما تروحي."
+  },
+  {
+    id: "mashhad-sayyida-ruqayya", name: "مشهد السيدة رقية", area: "الخليفة، الأباجية", region: "القاهرة",
+    period: "فاطمي", type: "مشهد", year: "1133م (527 هـ)", mapQuery: "Mashhad of Sayyida Ruqayya Cairo",
+    summary: "مشهد فاطمي فيه أكبر محراب جص منحوت في مصر.",
+    fun: "مشهد السيدة رقية فيه أكبر محراب جص منحوت في مصر.",
+    clue: "جوّايا أكبر محراب جص منحوت في مصر، وتاريخي محفور على جدراني: 1133م. أنا مين؟",
+    facts: [
+      "تاريخه محدد بنقش على المبنى بسنة 527 هـ / 1133م.",
+      "السيدة رقية بنت علي بن أبي طالب، وبتعتبر مع السيدة نفيسة والسيدة زينب من حاميات القاهرة حسب المأثور.",
+      "هو «مشهد رؤيا»، يعني مبنى تذكاري مش مقبرة فعلية.",
+      "فيه أكبر محراب جص محفور في مصر، وإلى النهارده الناس بتزوره وتنذر فيه.",
+      "اتعمل له مشروع ترميم من نوفمبر 2014 لديسمبر 2015 بتمويل من صندوق السفراء الأمريكي للحفاظ على التراث."
+    ],
+    sources: [
+      { t: "Archnet - Mashhad al-Sayyida Ruqayya", u: "https://www.archnet.org/sites/1541" },
+      { t: "Wikipedia - Mashhad of Sayyida Ruqayya", u: "https://en.wikipedia.org/wiki/Mashhad_of_Sayyida_Ruqayya" },
+      { t: "أثر لينا - مشروع ترميم رقية والجعفري وعاتكة", u: "https://atharlina.com/projects/al-sayyida-ruqayya-jafari-and-atika-conservation-project/" }
+    ],
+    unverified: "مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "jafari-and-atika", name: "قبة الجعفري وقبة السيدة عاتكة", area: "شارع الخليفة، قصاد ضريح شجرة الدر", region: "القاهرة",
+    period: "فاطمي", type: "قبّة", year: "حوالي 1122م (515 هـ، تقدير أسلوبي)", mapQuery: "Jafari and Atika domes Al-Khalifa Cairo",
+    summary: "قبتين فاطميتين متجاورتين، وهما المثال الوحيد للقباب التوأم من العصر الفاطمي.",
+    fun: "قبتي الجعفري وعاتكة هما المثال الوحيد للقباب التوأم من العصر الفاطمي.",
+    clue: "أنا قبتين توأم، والمثال الوحيد من نوعي في العصر الفاطمي. أنا مين؟",
+    facts: [
+      "الضريحين من أقدم المشاهد الفاطمية اللي اتبنت لآل البيت، وهما «مشاهد رؤيا» مش مدافن فعلية.",
+      "مفيش سجل لتاريخ التأسيس أو الراعي. التاريخ التقريبي (حوالي 515 هـ / 1122م) جاي من تحليل الطراز.",
+      "في لبس حوالين مين اتبنت له القبتين بالظبط.",
+      "القبتين مزخرفتين بالجص المنحوت.",
+      "اتعمل لهم ترميم مع مشهد السيدة رقية من 2014 لـ 2015."
+    ],
+    sources: [
+      { t: "أثر لينا - الخليفة: ضريحا الجعفري والسيدة عاتكة", u: "https://khalifa.atharlina.com/monuments/al-khalifa/the-shrines-of-sayydi-al-jafari-and-al-sayyida-atika" },
+      { t: "Archnet - Qubba 'Atika wa al-Ja'fari", u: "https://www.archnet.org/sites/2250" },
+      { t: "أثر لينا - مشروع الترميم", u: "https://atharlina.com/projects/al-sayyida-ruqayya-jafari-and-atika-conservation-project/" }
+    ],
+    unverified: "مواعيد الزيارة غير مؤكدة. التاريخ تقديري مش قاطع."
+  },
+  {
+    id: "shagarat-al-durr", name: "ضريح شجرة الدر", area: "شارع الخليفة، على حافة القرافة", region: "القاهرة",
+    period: "أيوبي", type: "ضريح", year: "حوالي 1250م (648 هـ)", mapQuery: "Mausoleum of Shajar al-Durr Cairo",
+    summary: "ضريح الوحيدة اللي حكمت مصر كسلطانة في العصر الإسلامي.",
+    fun: "شجرة الدر هي المرأة الوحيدة اللي حكمت مصر في العصر الإسلامي، وكانت سلطانة 80 يوم.",
+    clue: "صاحبتي حكمت مصر 80 يوم، وهي اللي أمرت ببنائي حوالي سنة 1250. أنا مين؟",
+    facts: [
+      "الضريح اتبنى حوالي سنة 648 هـ / 1250م بأمر من شجرة الدر نفسها.",
+      "هي المرأة الوحيدة اللي حكمت مصر في العصر الإسلامي، وكانت سلطانة لمدة 80 يوم.",
+      "اختارت مكانه قريب من مقامات سيدات من آل البيت. المجمع كان غالبًا فيه جامع ومئذنة وحمام ومصلى حوالين القبة.",
+      "حسب المقريزي، الموقع كان حديقة هي اللي بنتها."
+    ],
+    sources: [
+      { t: "Wikipedia - Mausoleum of Shajar al-Durr", u: "https://en.wikipedia.org/wiki/Mausoleum_of_Shajar_al-Durr" },
+      { t: "ARCE - Sultana of Pearls", u: "https://arce.org/resource/sultana-pearls-preserving-dome-honors-historic-female-ruler/" },
+      { t: "islam.museum - Shajarat al-Durr tomb", u: "https://www.islam.museum/en/building/shajarat-al-durr-tomb/" }
+    ],
+    unverified: "تفاصيل مكونات المجمع (جامع، مئذنة، حمام) كلها «غالبًا» حسب المصدر مش مؤكدة. مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "bayt-al-suhaymi", name: "بيت السحيمي", area: "الجمالية، درب الأصفر (جنب شارع المعز)", region: "القاهرة",
+    period: "عثماني", type: "بيت", year: "1648م (وإضافة 1796م)", mapQuery: "Bayt al-Suhaymi Cairo",
+    summary: "بيت عثماني قديم فيه فصل واضح بين الجزء العام للضيوف والجزء الخاص بالعيلة.",
+    fun: "بيت السحيمي فيه فصل تام بين الجزء العام (السلاملك) والخاص (الحرملك).",
+    clue: "بيت عثماني في الجمالية، اتبنى 1648، وفيه سلاملك وحرملك. أنا مين؟",
+    facts: [
+      "الشيخ عبد الوهاب الطبلاوي أسس الجزء الأول سنة 1058 هـ / 1648م.",
+      "الجزء التاني اتعمل سنة 1211 هـ / 1796م على يد الحاج إسماعيل شلبي، وبعدين اتدمج الجزءين في بيت واحد.",
+      "اسمه جاي من آخر ساكن فيه، الشيخ محمد أمين السحيمي، وكان من كبار علماء الأزهر.",
+      "فيه فصل صارم بين الجزء العام (السلاملك) والخاص (الحرملك). والمشربيات بتطل على حديقة كبيرة."
+    ],
+    sources: [
+      { t: "Archnet - Bayt al-Suhaymi", u: "https://www.archnet.org/sites/2195" },
+      { t: "المجلس الأعلى للآثار - بيت السحيمي", u: "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi/" },
+      { t: "محافظة القاهرة - بيت السحيمي", u: "https://www.cairo.gov.eg/en/culture/cultural-destinations/culture-houses-and-palaces/el-suhaymi-house/" }
+    ],
+    unverified: "تاريخ شراء الشيخ السحيمي للبيت مختلف بين المصادر (1796 أو 1813)، فمش مكتوب هنا. مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "bent-pyramid", name: "الهرم المنحني (دهشور)", area: "دهشور، حوالي 40 كم جنوب القاهرة", region: "جنوب القاهرة",
+    period: "فرعوني", type: "هرم", year: "حوالي 2600 ق.م (الأسرة الرابعة)", mapQuery: "Bent Pyramid Dahshur",
+    summary: "هرم زاوية ميله اتغيّرت في نص البناء، فبقى شكله منحني.",
+    fun: "الهرم المنحني بُني بزاوية ميل اتغيّرت في نصه علشان الثبات.",
+    clue: "ميلي بيتغيّر في نص طلوعي، وبانيني الملك سنفرو. أنا مين؟",
+    facts: [
+      "بناه الملك سنفرو، أول ملوك الأسرة الرابعة، في دهشور.",
+      "اتسمى «المنحني» لأن زاوية الميل اتغيّرت في نصه لحد حوالي 43 درجة. التفسير المتداول إن ده كان لتحسين الثبات.",
+      "الزاوية الأولى بتدل على مرحلة الانتقال بين هرم زوسر المدرج وبين الأهرامات الملساء اللي جت بعده.",
+      "ارتفاعه حوالي 104.7 متر، وهو التاني من تلات أهرامات بناها سنفرو.",
+      "قريب منه الهرم الأحمر اللي بناه سنفرو برضه."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - الهرم المنحني", u: "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/" },
+      { t: "Wikipedia - Bent Pyramid", u: "https://en.wikipedia.org/wiki/Bent_Pyramid" },
+      { t: "Smithsonian - Pyramid", u: "https://www.si.edu/spotlight/ancient-egypt/pyramid" }
+    ],
+    unverified: "الزاوية الأولى بالظبط مختلفة بين المصادر (55 أو 54 أو أكتر من 51 درجة) فمش مكتوبة. سبب التغيير «غالبًا» لتحسين الثبات. مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "meidum-pyramid", name: "هرم ميدوم", area: "ميدوم، جنوب منف", region: "جنوب القاهرة",
+    period: "فرعوني", type: "هرم", year: "عهد سنفرو (حوالي 2613 - 2589 ق.م)", mapQuery: "Meidum Pyramid Egypt",
+    summary: "هرم بدأ مدرّج وبقى أملس، والنهارده باقي منه قلب مدرّج وسط ركام.",
+    fun: "هرم ميدوم بدأ بسبع درجات، واللي باقي منه النهارده قلب من تلات درجات وسط ركام.",
+    clue: "بدأت بسبع درجات واتحولت لهرم أملس، وطبقاتي الخارجية اتزحلقت. أنا مين؟",
+    facts: [
+      "الملك سنفرو اختار ميدوم لمقبرته الملكية.",
+      "بدأ ببناء هرم من سبع درجات ارتفاعه كان هيبقى حوالي 65 متر، وبعدين اتكبّر واتحول لهرم أملس.",
+      "طبقاته الخارجية وقعت مع الوقت، وسابت قلب مربع من تلات درجات وسط جبل من الرمل والركام.",
+      "المعبد الجنائزي اتلاقى سليم تحت الركام.",
+      "مين اللي بنى الهرم: معظم علماء المصريات دلوقتي بيقولوا إن سنفرو بنى الهرم كله."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - هرم ميدوم", u: "https://egymonuments.gov.eg/en/monuments/the-pyramid-of-meidum/" },
+      { t: "BBC History - Pyramid gallery", u: "https://www.bbc.com/history/ancient/egyptians/pyramid_gallery_04.shtml" },
+      { t: "Wikipedia - Meidum", u: "https://en.wikipedia.org/wiki/Meidum" }
+    ],
+    unverified: "وقت الانهيار وسببه لسه محل نقاش بين العلماء. ارتفاع الهرم النهائي بيختلف بين المصادر. مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "beni-hasan", name: "مقابر بني حسن", area: "جنوب المنيا، الضفة الشرقية للنيل", region: "مصر الوسطى",
+    period: "فرعوني", type: "مقابر منحوتة في الصخر", year: "الدولة الوسطى (حوالي 2055 - 1650 ق.م)", mapQuery: "Beni Hasan tombs Minya",
+    summary: "مقابر منحوتة في الجبل لكبار الموظفين في الدولة الوسطى.",
+    fun: "في مقبرة خنوم حتب التاني أعمدة بتسمى «بروتو دوريك» لأنها بتشبه الطراز اليوناني المتأخر.",
+    clue: "39 مقبرة منحوتة في الجبل، وفي واحدة منها أعمدة شبه الطراز الدوري اليوناني. أنا مين؟",
+    facts: [
+      "في منطقة تقع على الضفة الشرقية للنيل جنوب المنيا بحوالي 20 كم، منحوتة في جرف الحجر الجيري.",
+      "المقابر العليا فيها 39 مقبرة منحوتة في الصخر، والمقابر السفلى فيها حوالي 800 مقبرة أغلبها آبار دفن.",
+      "كانت مقبرة الإقليم السادس عشر من أقاليم الصعيد (إقليم المها).",
+      "خنوم حتب التاني كان مشرف الصحراء الشرقية في عهد سنوسرت التاني (حوالي 1911 - 1870 ق.م).",
+      "مدخل مقبرته فيه رواق بعمودين مخدّدين على طراز «بروتو دوريك»."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - بني حسن", u: "https://egymonuments.gov.eg/en/archaeological-sites/beni-hasan/" },
+      { t: "المجلس الأعلى للآثار - مقبرة خنوم حتب التاني", u: "https://egymonuments.gov.eg/en/monuments/the-tomb-of-khnumhotep-ii/" },
+      { t: "Wikipedia - Beni Hasan", u: "https://en.wikipedia.org/wiki/Beni_Hasan" }
+    ],
+    unverified: "مواعيد الزيارة غير مؤكدة. تواريخ ملوك الدولة الوسطى بتختلف حسب المرجع."
+  },
+  {
+    id: "tuna-el-gebel", name: "تونا الجبل", area: "غرب هرموبوليس ماجنا (الأشمونين)", region: "مصر الوسطى",
+    period: "يوناني روماني", type: "جبانة", year: "من العصر المتأخر (حوالي 664 ق.م) للعصر الروماني", mapQuery: "Tuna el-Gebel Egypt",
+    summary: "أكبر جبانة يونانية رومانية معروفة في مصر، وتحتها سراديب فيها مومياوات الطيور والقرود المقدسة.",
+    fun: "تحت تونا الجبل سراديب فيها مومياوات أبو منجل وبابون، ممثلين تحوت.",
+    clue: "تحتي سراديب فيها مومياوات أبو منجل وبابون، رمز الإله تحوت. أنا مين؟",
+    facts: [
+      "أكبر جبانة يونانية رومانية معروفة في مصر، واستخدامها كان كتير في العصر البطلمي.",
+      "كانت جبانة مدينة هرموبوليس.",
+      "تحت الأرض سراديب فيها مومياوات أبو منجل وبابون كانوا بيعتبروهم «الصورة الحية» لتحوت.",
+      "السراديب على مستويين وبتمتد على الأقل 3 كم.",
+      "المقبرة اتفتحت غالبًا في عهد بسماتيك (664 - 610 ق.م)."
+    ],
+    sources: [
+      { t: "Wikipedia - Tuna el-Gebel", u: "https://en.wikipedia.org/wiki/Tuna_el-Gebel" },
+      { t: "Lonely Planet - Tuna Al Gebel", u: "https://www.lonelyplanet.com/points-of-interest/tuna-al-gebel/1426418" },
+      { t: "Ägypten und Levante - Ibiotapheion at Tuna el-Gebel", u: "https://doi.org/10.1553/aeundl15s203" }
+    ],
+    unverified: "تصنيفها «مصر الوسطى» من عندنا، مش منصوص عليه في المصادر المذكورة. تاريخ الافتتاح «غالبًا». مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "temple-of-hibis", name: "معبد هيبس", area: "شمال الخارجة، واحة الخارجة", region: "الواحات والصحراء الغربية",
+    period: "الفترة الصاوية والفارسية", type: "معبد", year: "664 - 404 ق.م", mapQuery: "Temple of Hibis Kharga",
+    summary: "أكبر وأحسن معبد محفوظ في واحة الخارجة، والمبنى الوحيد في مصر من الفترة الصاوية الفارسية اللي وصلنا في حالة كويسة.",
+    fun: "معبد هيبس هو الوحيد في مصر من الفترة الصاوية الفارسية اللي لسه في حالة كويسة.",
+    clue: "أنا أحسن معبد محفوظ في واحة الخارجة، ومن الفترة الصاوية الفارسية. أنا مين؟",
+    facts: [
+      "أكبر وأحسن معبد محفوظ في واحة الخارجة، وبعيد عن الخارجة حوالي 2 كم ناحية الشمال.",
+      "المبنى الوحيد في مصر من الفترة الصاوية الفارسية (664 - 404 ق.م) اللي وصل لينا في حالة كويسة نسبيًا.",
+      "كان مخصص لشكلين محليين من الإله آمون.",
+      "الملك داريوس الأول وسّع المعبد القديم وجدد النقوش وأضاف بوابة مزخرفة.",
+      "في 1907 المتحف المتروبوليتان بدأ حفائر في المنطقة وركز كتير على المعبد ده."
+    ],
+    sources: [
+      { t: "Wikipedia - Temple of Hibis", u: "https://en.wikipedia.org/wiki/Temple_of_Hibis" },
+      { t: "The Met - Kharga Oasis", u: "https://www.metmuseum.org/exhibitions/listings/2012/kharga-oasis" },
+      { t: "Cintec - Hibis Temple Project", u: "https://cintec.com/wp-content/uploads/2015/04/Hibis_Temple_Project_vers_6_oct_2007.pdf" }
+    ],
+    unverified: "مواعيد الزيارة غير مؤكدة. بعض المصادر بتختلف في مين بالظبط الإله المخصص له المعبد (آمون وأوزير)."
+  },
+  {
+    id: "al-bagawat", name: "جبانة البجوات", area: "قرب الخارجة، واحة الخارجة", region: "الواحات والصحراء الغربية",
+    period: "قبطي مبكر", type: "جبانة", year: "من القرن الثالث الميلادي", mapQuery: "Bagawat necropolis Kharga",
+    summary: "من أقدم المقابر المسيحية في مصر، فيها 263 مقبرة من الطوب اللبن.",
+    fun: "في البجوات اتدفنوا مسيحيين بالتحنيط بعد ما اختفى التحنيط من وادي النيل بفترة طويلة.",
+    clue: "263 مقبرة من الطوب اللبن، ومن أقدم المقابر المسيحية في مصر. أنا مين؟",
+    facts: [
+      "من أقدم المقابر المسيحية في مصر، فيها 263 مقصورة جنائزية معروفة من الطوب اللبن.",
+      "اتبنت فوق مقبرة مصرية قديمة، وطرازها بيمزج بين العناصر المصرية القديمة والمسيحية.",
+      "المقبرة بدأت في القرن الثالث الميلادي.",
+      "التحنيط فضل ممارس هنا بعد ما اختفى من وادي النيل بفترة طويلة.",
+      "من أشهر مقاصيرها «مقصورة الخروج»."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - جبانة البجوات", u: "https://egymonuments.gov.eg/en/monuments/bagawat-cemetery" },
+      { t: "The Met - Kharga Oasis", u: "https://www.metmuseum.org/exhibitions/listings/2012/kharga-oasis" }
+    ],
+    unverified: "مواعيد الزيارة غير مؤكدة. تاريخ بدايتها بين القرن 2 و3 حسب المصدر."
+  },
+  {
+    id: "shali-siwa", name: "قلعة شالي (سيوة)", area: "وسط سيوة، مرسى مطروح", region: "الواحات والصحراء الغربية",
+    period: "إسلامي (العصور الوسطى)", type: "قلعة / قرية", year: "القرن 12 - 13م (حسب المصدر)", mapQuery: "Shali Fortress Siwa",
+    summary: "بلدة محصنة قديمة من الكرشيف (ملح وطين)، المطر أضر بيها أكتر من أي غازي.",
+    fun: "تلات أيام مطر في 1926 أضروا بقلعة شالي أكتر من أي غازي.",
+    clue: "مبنية من الكرشيف، وتلات أيام مطر في 1926 أضروا بيا أكتر من أي غازي. أنا مين؟",
+    facts: [
+      "«شالي» كلمة سيوية معناها «المدينة».",
+      "مبنية من الكرشيف: ملح من البحيرة مخلوط بطوب وطين.",
+      "كانت أصلًا 4 أو 5 أدوار وبتسكن مئات الناس.",
+      "فيها المسجد القديم، وبيتوصف بإنه أقدم مسجد مبني بالطين في أفريقيا.",
+      "تلات أيام مطر في سنة 1926 عملوا ضرر أكتر من أي غازي."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - قرية شالي", u: "https://egymonuments.gov.eg/en/archaeological-sites/shali-village-in-siwa-oasis" },
+      { t: "Lonely Planet - Fortress of Shali", u: "https://www.lonelyplanet.com/points-of-interest/fortress-of-shali/495954" },
+      { t: "ICESCO - Shali Village", u: "https://iwh.icesco.org/shali-village-in-siwa-oasis/" }
+    ],
+    unverified: "التاريخ مختلف بين المصادر (1203م أو القرن 12 أو 13م). عدد البوابات مختلف بين المصادر فمش مكتوب. مواعيد الزيارة غير مؤكدة."
+  },
+  {
+    id: "wadi-al-hitan", name: "وادي الحيتان", area: "الصحراء الغربية", region: "الواحات والصحراء الغربية",
+    period: "طبيعي / حفريات", type: "محمية تراث عالمي", year: "اتسجل في اليونسكو 2005", mapQuery: "Wadi Al-Hitan Whale Valley Egypt",
+    summary: "متحف مفتوح في الصحراء فيه حفريات أقدم الحيتان، من أهم المواقع في العالم لفهم تطورها.",
+    fun: "وادي الحيتان هو أهم موقع في العالم لفهم تطور الحيتان من حيوانات برية لبحرية.",
+    clue: "وادي في الصحراء فيه حفريات أقدم الحيتان، واتسجلت في اليونسكو 2005. أنا مين؟",
+    facts: [
+      "فيه حفريات لأقدم تحت رتبة من الحيتان (Archaeoceti)، وانقرضت.",
+      "بيحكي واحدة من أهم قصص التطور: ظهور الحوت كحيوان بحري من حيوان كان بيعيش على اليابسة.",
+      "اليونسكو بتعتبره أهم موقع في العالم لعرض المرحلة دي من التطور.",
+      "اتسجل في قائمة التراث العالمي يوم 15 يوليو 2005."
+    ],
+    sources: [
+      { t: "اليونسكو - Wadi Al-Hitan", u: "https://whc.unesco.org/en/list/1186/" },
+      { t: "اليونسكو - قرار التسجيل", u: "https://whc.unesco.org/en/decisions/467/" }
+    ],
+    unverified: "ده موقع طبيعي مش أثري، دخل هنا لأنه من أسرار مصر المنسية. مواعيد الزيارة غير مؤكدة."
+  }
+];
+
+// خط زمني. year بالسالب = قبل الميلاد. approx = تاريخ تقريبي.
+window.TIMELINE = [
+  { year: -2600, label: "حوالي 2600 ق.م", title: "الهرم المنحني في دهشور", text: "من عهد سنفرو، أول ملوك الأسرة الرابعة.", site: "bent-pyramid", approx: true, src: { t: "Wikipedia", u: "https://en.wikipedia.org/wiki/Bent_Pyramid" } },
+  { year: -2600, label: "عهد سنفرو (2613 - 2589 ق.م)", title: "هرم ميدوم", text: "بدأ مدرّجًا وبقى أملس.", site: "meidum-pyramid", approx: true, src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/monuments/the-pyramid-of-meidum/" } },
+  { year: -1911, label: "1911 - 1870 ق.م", title: "عهد سنوسرت التاني ومقبرة خنوم حتب التاني", text: "كان مشرف الصحراء الشرقية.", site: "beni-hasan", src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/monuments/the-tomb-of-khnumhotep-ii/" } },
+  { year: -664, label: "664 - 610 ق.م", title: "غالبًا بداية مقبرة الطيور المقدسة في تونا الجبل", text: "في عهد بسماتيك.", site: "tuna-el-gebel", approx: true, src: { t: "Ägypten und Levante", u: "https://doi.org/10.1553/aeundl15s203" } },
+  { year: -525, label: "525 - 404 ق.م", title: "الاحتلال الفارسي وتوسعة معبد هيبس", text: "داريوس الأول وسّع المعبد وأضاف بوابة مزخرفة.", site: "temple-of-hibis", src: { t: "Cintec", u: "https://cintec.com/wp-content/uploads/2015/04/Hibis_Temple_Project_vers_6_oct_2007.pdf" } },
+  { year: 250, label: "القرن الثالث الميلادي", title: "بداية جبانة البجوات", text: "من أقدم المقابر المسيحية في مصر.", site: "al-bagawat", approx: true, src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/monuments/bagawat-cemetery" } },
+  { year: 1122, label: "حوالي 1122م", title: "قبة الجعفري وقبة السيدة عاتكة", text: "تاريخ تقديري من تحليل الطراز.", site: "jafari-and-atika", approx: true, src: { t: "أثر لينا", u: "https://khalifa.atharlina.com/monuments/al-khalifa/the-shrines-of-sayydi-al-jafari-and-al-sayyida-atika" } },
+  { year: 1133, label: "1133م", title: "مشهد السيدة رقية", text: "التاريخ محدد بنقش على المبنى: 527 هـ.", site: "mashhad-sayyida-ruqayya", src: { t: "Archnet", u: "https://www.archnet.org/sites/1541" } },
+  { year: 1203, label: "حوالي 1203م", title: "قلعة شالي في سيوة", text: "التاريخ مختلف بين المصادر (القرن 12 أو 13).", site: "shali-siwa", approx: true, src: { t: "ICESCO", u: "https://iwh.icesco.org/shali-village-in-siwa-oasis/" } },
+  { year: 1211, label: "1211م", title: "تأسيس قبة الإمام الشافعي", text: "مش منسية، بس في نفس منطقة الخليفة فبتحط الصورة في سياقها.", src: { t: "ARCE", u: "https://arce.org/project/al-imam-al-shafii-conservation-project/" } },
+  { year: 1250, label: "حوالي 1250م", title: "ضريح شجرة الدر", text: "اتبنى بأمر منها (648 هـ).", site: "shagarat-al-durr", approx: true, src: { t: "Wikipedia", u: "https://en.wikipedia.org/wiki/Mausoleum_of_Shajar_al-Durr" } },
+  { year: 1540, label: "1540م", title: "أول بيتين من بيت الكريتلية", text: "بناه عبد القادر الحداد (947 هـ).", site: "beit-el-kritliyya", src: { t: "الجمعية الأمريكية للعملات", u: "https://www.numismatics.org/dpubs/islamic/ga/GayerAndersonIntro_EN.html" } },
+  { year: 1632, label: "1632م", title: "البيت التاني من الكريتلية", text: "بناه الحاج محمد الجزار (1041 هـ).", site: "beit-el-kritliyya", src: { t: "الجمعية الأمريكية للعملات", u: "https://www.numismatics.org/dpubs/islamic/ga/GayerAndersonIntro_EN.html" } },
+  { year: 1648, label: "1648م", title: "بداية بيت السحيمي", text: "أسسه الشيخ عبد الوهاب الطبلاوي.", site: "bayt-al-suhaymi", src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi/" } },
+  { year: 1796, label: "1796م", title: "الجزء التاني من بيت السحيمي", text: "اتدمج مع الجزء الأول في بيت واحد.", site: "bayt-al-suhaymi", src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi/" } },
+  { year: 1834, label: "1834م", title: "عيلة كريتية تسكن بيت الكريتلية", text: "من هنا جه اسم «الكريتلية».", site: "beit-el-kritliyya", src: { t: "Egypt Exploration Society", u: "https://www.ees.ac.uk/resource/gayer-anderson-museum--bayt-el-kiridliya-.html" } },
+  { year: 1926, label: "1926م", title: "تلات أيام مطر تضر بقلعة شالي", text: "ضرر أكتر من أي غازي حسب Lonely Planet.", site: "shali-siwa", src: { t: "Lonely Planet", u: "https://www.lonelyplanet.com/points-of-interest/fortress-of-shali/495954" } },
+  { year: 1935, label: "1935 - 1942", title: "جاير أندرسون باشا يسكن بيت الكريتلية", text: "بتصريح خاص من الحكومة المصرية.", site: "beit-el-kritliyya", src: { t: "المجلس الأعلى للآثار", u: "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum/" } },
+  { year: 2005, label: "15 يوليو 2005", title: "وادي الحيتان في قائمة التراث العالمي", text: "اتسجل بقرار لجنة التراث العالمي.", site: "wadi-al-hitan", src: { t: "اليونسكو", u: "https://whc.unesco.org/document/168874" } },
+  { year: 2014, label: "2014 - 2015", title: "ترميم رقية والجعفري وعاتكة", text: "بتمويل صندوق السفراء الأمريكي للحفاظ على التراث.", site: "mashhad-sayyida-ruqayya", src: { t: "أثر لينا", u: "https://atharlina.com/projects/al-sayyida-ruqayya-jafari-and-atika-conservation-project/" } }
+];
+
+window.QUIZ = [
+  { q: "مشهد السيدة رقية اتبنى سنة كام؟", o: ["1133م", "1540م", "1834م"], a: 0, why: "تاريخه محدد بنقش على المبنى: 527 هـ / 1133م.", site: "mashhad-sayyida-ruqayya" },
+  { q: "إيه اللي يميّز قبتي الجعفري وعاتكة؟", o: ["أكبر قبة في مصر", "المثال الوحيد للقباب التوأم من العصر الفاطمي", "اتبنوا في العصر العثماني"], a: 1, why: "هما المثال الوحيد للقباب التوأم من العصر الفاطمي.", site: "jafari-and-atika" },
+  { q: "اسم «الكريتلية» جه من إيه؟", o: ["عيلة جاية من جزيرة كريت", "حرفة قديمة", "اسم الحاكم"], a: 0, why: "عيلة من كريت سكنت البيتين من سنة 1834.", site: "beit-el-kritliyya" },
+  { q: "إيه هو «مشهد الرؤيا»؟", o: ["مقبرة فيها دفن فعلي", "مبنى تذكاري مبني على رؤيا", "سوق قديم"], a: 1, why: "مشاهد الرؤيا مبانٍ تذكارية مش مدافن فعلية.", site: "jafari-and-atika" },
+  { q: "مين اللي عاش في بيت الكريتلية من 1935 لـ 1942؟", o: ["الحاج محمد الجزار", "الميجور جاير أندرسون باشا", "عبد القادر الحداد"], a: 1, why: "عاش فيه بتصريح خاص من الحكومة المصرية وفرشه بأسلوب عربي إسلامي.", site: "beit-el-kritliyya" },
+  { q: "ليه اتسمى الهرم المنحني بالاسم ده؟", o: ["لأن زاوية ميله اتغيّرت في نصه", "لأنه وقع من ناحية", "لأنه مبني على تل"], a: 0, why: "الزاوية اتغيّرت لحوالي 43 درجة في الجزء العلوي.", site: "bent-pyramid" },
+  { q: "هرم ميدوم بدأ بكام درجة؟", o: ["تلات درجات", "سبع درجات", "ما كانش فيه درجات"], a: 1, why: "بدأ هرم من سبع درجات وبعدين اتحول لهرم أملس.", site: "meidum-pyramid" },
+  { q: "إيه اللي اتدفن في سراديب تونا الجبل؟", o: ["مومياوات أبو منجل وبابون", "تماثيل ذهب بس", "مراكب"], a: 0, why: "مومياوات أبو منجل وبابون اعتبروهم «الصورة الحية» للإله تحوت.", site: "tuna-el-gebel" },
+  { q: "معبد هيبس موجود في أنهي واحة؟", o: ["سيوة", "الخارجة", "البحرية"], a: 1, why: "هو أكبر وأحسن معبد محفوظ في واحة الخارجة.", site: "temple-of-hibis" },
+  { q: "جبانة البجوات من أقدم مقابر مين؟", o: ["المسيحيين في مصر", "المماليك", "الفاطميين"], a: 0, why: "من أقدم المقابر المسيحية في مصر، وفيها 263 مقصورة معروفة.", site: "al-bagawat" },
+  { q: "قلعة شالي في سيوة مبنية من إيه؟", o: ["الكرشيف: ملح وطين وحجر", "الجرانيت", "الرخام"], a: 0, why: "الكرشيف: ملح من البحيرة مخلوط بحجر وطين.", site: "shali-siwa" },
+  { q: "شجرة الدر كانت سلطانة كام يوم؟", o: ["80 يوم", "8 سنين", "سنة"], a: 0, why: "هي المرأة الوحيدة اللي حكمت مصر في العصر الإسلامي، وكانت سلطانة 80 يوم.", site: "shagarat-al-durr" },
+  { q: "وادي الحيتان فيه حفريات إيه؟", o: ["ديناصورات", "أقدم الحيتان", "أسماك القرش"], a: 1, why: "حفريات أقدم تحت رتبة من الحيتان، واتسجل في اليونسكو 2005.", site: "wadi-al-hitan" },
+  { q: "بيت السحيمي اتبنى أول مرة سنة كام؟", o: ["1648م", "1250م", "1926م"], a: 0, why: "الجزء الأول اتأسس سنة 1058 هـ / 1648م.", site: "bayt-al-suhaymi" }
+];
+
+// أمثال. unverified=true يعني الأصل أو الحكاية مش مؤكدة تاريخيًا.
+window.PROVERBS = [
+  { text: "كل شيء يخشى الزمن، والزمن يخشى الأهرامات", meaning: "بيتقال عن قوة الأهرامات وبقائها آلاف السنين.", story: "قول مأثور بيتنسب لمصر. نقله وِل ديورانت، ومسؤولين في الآثار بيستشهدوا بيه. أصله وقائله مش محددين.", unverified: true, src: { t: "اليوم السابع", u: "https://www.youm7.com/story/2021/9/6/%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D9%82%D9%88%D9%84-%D9%85%D8%A3%D8%AB%D9%88%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%8A%D8%B1%D9%87%D8%A8-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86-%D9%88%D9%84%D9%83%D9%86-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86-%D9%86%D9%81%D8%B3%D9%87/5451564" }, site: "bent-pyramid" },
+  { text: "هي كوسة", meaning: "بنقولها لما قاعدة مش بتتطبق على الكل (محسوبية).", story: "الحكاية المتداولة: في العصر المملوكي كانت أبواب القاهرة بتتقفل بالليل، وتجار الكوسة بس كانوا بيتسمح لهم يدخلوا لأن بضاعتهم بتبوظ بسرعة، فالتجار التانيين اتضايقوا وقالوا «دي كوسة».", unverified: true, src: { t: "Egypt Today - Stories behind 9 of Egypt's colloquial proverbs", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "دخول الحمّام مش زي خروجه", meaning: "لما حد يتورط في موقف ومش سهل يطلع منه.", story: "الحكاية المتداولة: في العصر العثماني صاحب حمّام كتب إن الدخول ببلاش، ولما خلصوا رفض يرجّع لهم هدومهم غير بفلوس وقال الجملة دي.", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "دفنّاه سوا", meaning: "بتتقال لما حد يحاول يخدع شريكه.", story: "الحكاية المتداولة: تاجرين دفنوا حمارهم «أبو الصبر» وبنوا عليه مقام وجمعوا نذور، ولما واحد أخد الفلوس لوحده قال له التاني: «مين أبو الصبر؟ دفنّاه سوا».", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "اللي اختشوا ماتوا", meaning: "بنقولها عن اللي مالوش حياء.", story: "الحكاية المتداولة: في العصر العثماني اتحرق حمّام للستات وكتير هربوا من غير هدوم، والستات الخجولات فضّلوا الموت، فقال البواب للمالك: «اللي اختشوا ماتوا».", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "الضرة مرة ولو كانت جرة", meaning: "بتتقال عن غيرة الزوجة من ضرتها.", story: "الحكاية المتداولة: راجل لبّس جرة فخار هدوم ست وحطها في أوضة النوم علشان يقنع مراته الأولى إن الضرة صعبة، وبعدين كسرها قدامها.", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "اللي ما يعرفش يقول عدس", meaning: "لما حد يشرح حقيقة لناس شايفينها بشكل تاني.", story: "الحكاية المتداولة: حرامي سرق تاجر بقوليات، ولما جري وقع على شوال عدس فوقع العدس، فالناس افتكروا إنه سرق عدس من الجوع ولاموا التاجر.", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "القرد في عين أمه غزال", meaning: "بنقولها عن اللي بيحب حاجة مش مستاهلة بس لأنه متحيز.", story: "المقال بيقول إن حكايته من حكايات إيسوب اليوناني عن مسابقة جمال بين الحيوانات.", unverified: true, src: { t: "Egypt Today", u: "https://www.egypttoday.com/Article/6/50175/Stories-behind-9-of-Egypt%E2%80%99s-colloquial-proverbs" } },
+  { text: "على نفسها جنت براقش", meaning: "بيتقال لمن يعمل عمل يضر بيه هو أو أهله.", story: "مثل عربي قديم بدأ استخدامه من العصر الجاهلي، وليه أكتر من رواية. أشهرها إن براقش كلبة نبحت فدلّت الأعداء على مكان قومها. (مثل عربي عام، مش مصري بس.)", unverified: false, src: { t: "ويكيبيديا - جنت على أهلها براقش", u: "https://ar.wikipedia.org/wiki/%D8%AC%D9%86%D8%AA_%D8%B9%D9%84%D9%89_%D8%A3%D9%87%D9%84%D9%87%D8%A7_%D8%A8%D8%B1%D8%A7%D9%82%D8%B4" } }
+];
+
+</script>
+<script>
+(function () {
+  var cfg = window.SITE_CONFIG, SITES = window.SITES, REGIONS = window.REGIONS;
+  var K = { saved: "ta_saved", visited: "ta_visited", solved: "ta_solved", best: "ta_best", sug: "ta_suggestions" };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function byId(id) { return SITES.filter(function (x) { return x.id === id; })[0]; }
+  function siteName(id) { var s = byId(id); return s ? s.name : ""; }
+  function srcLink(s) { return '<a target="_blank" rel="noopener" href="' + s.u + '">' + esc(s.t) + '</a>'; }
+  function $(id) { return document.getElementById(id); }
+  function toggleIn(key, id) { var l = load(key), i = l.indexOf(id); if (i === -1) l.push(id); else l.splice(i, 1); save(key, l); return i === -1; }
+  function has(key, id) { return load(key).indexOf(id) !== -1; }
+  var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var GP = {
+    eye: '<path d="M4 24Q24 6 44 24Q24 40 4 24Z"/><circle cx="24" cy="24" r="5"/><path d="M24 30v9q0 4-6 4M31 29q8 5 11 13"/>',
+    ankh: '<ellipse cx="24" cy="14" rx="7" ry="9"/><path d="M24 23v22M11 29h26"/>',
+    pyr: '<path d="M3 41L24 7l21 34zM24 7v34M13 24h22"/>',
+    sun: '<circle cx="24" cy="24" r="8"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/>',
+    wave: '<path d="M3 14q5-6 10 0t10 0 10 0 10 0M3 24q5-6 10 0t10 0 10 0 10 0M3 34q5-6 10 0t10 0 10 0 10 0"/>',
+    key: '<circle cx="15" cy="15" r="9"/><path d="M22 22l20 20M34 34l5-5M40 40l4-4"/>',
+    scroll: '<path d="M10 8h28v28q0 6-6 6H12q-6 0-6-6h8M10 8q-4 0-4 4v24M18 18h14M18 26h14"/>',
+    bag: '<path d="M8 18h32l-3 24H11zM16 18v-4a8 8 0 0116 0v4M20 28h8"/>',
+    hour: '<path d="M10 5h28M10 43h28M13 5q0 14 11 19-11 5-11 19M35 5q0 14-11 19 11 5 11 19"/>',
+    pin: '<path d="M24 44S9 29 9 18a15 15 0 0130 0c0 11-15 26-15 26z"/><circle cx="24" cy="18" r="5"/>',
+    bird: '<path d="M4 30q10-2 14-10l8 4q10-14 18-8-4 6-10 8l-6 8H18q-6 6-14 4zM38 15l4-3"/>',
+    mask: '<path d="M10 8h28v18q0 14-14 18Q10 40 10 26zM17 22l5 2M31 22l-5 2M19 33q5 4 10 0"/>',
+    q: '<path d="M16 16a8 8 0 1116 0q0 5-8 9v4M24 38v3"/>',
+    plus: '<path d="M24 8v32M8 24h32"/>',
+    shield: '<path d="M24 4l16 6v14q0 14-16 20Q8 38 8 24V10zM17 24l5 5 9-10"/>'
+  };
+  function glyph(n, cls) { return '<svg class="gl ' + (cls || "") + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GP[n] || GP.eye) + '</svg>'; }
+  var curView = "home";
+  var VGLYPH = { map: "pin", time: "hour", secrets: "eye", quiz: "shield", hunt: "key", ask: "mask", sayings: "scroll", bag: "bag", suggest: "plus", about: "ankh", site: "pyr" };
+  function observeReveal(root) {
+    var els = (root || document).querySelectorAll(".card,.tl-item,.riddle,.pcard,.chip,.badge2,.tile,.region,.potd,.machine,.rgroup,.stat,.warn.big2");
+    var io = (!REDUCED && "IntersectionObserver" in window) ? new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, { threshold: 0.08 }) : null;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i]; if (el.classList.contains("rv")) continue;
+      if (!io) continue;
+      el.classList.add("rv"); el.style.setProperty("--d", ((i % 6) * 70) + "ms"); io.observe(el);
+    }
+  }
+  function runCounters() {
+    var cs = document.querySelectorAll(".count[data-to]");
+    if (REDUCED) return;
+    window.requestAnimationFrame(function () {
+      for (var i = 0; i < cs.length; i++) (function (el) {
+        var to = parseInt(el.getAttribute("data-to"), 10), t0 = null;
+        if (!to) return;
+        el.textContent = "0";
+        function step(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = String(Math.round(to * e)); if (k < 1) window.requestAnimationFrame(step); else el.textContent = String(to); }
+        window.requestAnimationFrame(step);
+      })(cs[i]);
+    });
+  }
+
+  // ---- search ----
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  }
+  function filterSites(q, period, region) {
+    var nq = norm(q || "");
+    return SITES.filter(function (s) {
+      if (period && s.period !== period) return false;
+      if (region && s.region !== region) return false;
+      return !nq || norm([s.name, s.area, s.summary, s.period, s.type, s.region].join(" ")).indexOf(nq) !== -1;
+    });
+  }
+
+  // ---- logic (tested) ----
+  function validateSuggestion(o) {
+    var e = {};
+    if (!o.name || o.name.trim().length < 3) e.name = "اكتبي اسم المكان (3 حروف على الأقل).";
+    if (!o.area || o.area.trim().length < 2) e.area = "اكتبي المنطقة أو المحافظة.";
+    if (!o.note || o.note.trim().length < 10) e.note = "اكتبي سطر أو اتنين عن المكان (10 حروف على الأقل).";
+    return e;
+  }
+  function scoreQuiz(answers) { var n = 0; window.QUIZ.forEach(function (q, i) { if (answers[i] === q.a) n++; }); return n; }
+  function verdict(n, t) { var r = n / t; return r === 1 ? "كامل! أنتِ فعلًا حارسة الأسرار." : r >= 0.6 ? "حلو أوي! قربتي تبقي حارسة." : "لسه الأسرار مستخبية. اقري المواقع وجرّبي تاني."; }
+  function sortedTimeline() { return window.TIMELINE.slice().sort(function (a, b) { return a.year - b.year; }); }
+  function nearestEvents(year) {
+    var s = sortedTimeline(), before = null, after = null, same = [];
+    s.forEach(function (e) { if (e.year === year) same.push(e); else if (e.year < year) before = e; else if (!after) after = e; });
+    return { same: same, before: before, after: after };
+  }
+  function pickRandom(rng) { return SITES[Math.floor((rng || Math.random)() * SITES.length)]; }
+  function placeOfDay(d) { var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); return SITES[n % SITES.length]; }
+  function groupByRegion(ids) {
+    var out = [];
+    REGIONS.forEach(function (r) {
+      var l = SITES.filter(function (s) { return s.region === r && ids.indexOf(s.id) !== -1; });
+      if (l.length) out.push({ region: r, sites: l });
+    });
+    return out;
+  }
+  var RANKS = [[120, "حارس الحجر"], [60, "صائد أسرار"], [20, "كشّاف آثار"], [0, "مبتدئ في الاستكشاف"]];
+  function stats() {
+    var visited = load(K.visited), solved = load(K.solved), best = load(K.best)[0] || 0, sug = load(K.sug).length;
+    var pts = visited.length * 10 + solved.length * 15 + best * 5 + Math.min(sug, 3) * 5;
+    var rank = RANKS.filter(function (r) { return pts >= r[0]; })[0][1];
+    return { visited: visited, solved: solved, best: best, sug: sug, points: pts, rank: rank };
+  }
+  function badges(st) {
+    var cairo = SITES.filter(function (s) { return s.region === "القاهرة"; }).map(function (s) { return s.id; });
+    var desert = SITES.filter(function (s) { return s.region === "الواحات والصحراء الغربية"; }).map(function (s) { return s.id; });
+    var all = function (ids) { return ids.every(function (i) { return st.visited.indexOf(i) !== -1; }); };
+    var any = function (ids) { return ids.some(function (i) { return st.visited.indexOf(i) !== -1; }); };
+    return [
+      { n: "أول خطوة", d: "زوري أي مكان وعلّميه «زرته».", ok: st.visited.length >= 1 },
+      { n: "ابنة القاهرة", d: "زوري كل أماكن القاهرة.", ok: all(cairo) },
+      { n: "مغامرة الصحرا", d: "زوري مكان في الواحات أو الصحراء الغربية.", ok: any(desert) },
+      { n: "فاكّة الشفرة", d: "حلّي 5 ألغاز في رحلة الكنز.", ok: st.solved.length >= 5 },
+      { n: "حارسة الأسرار", d: "جاوبي كل أسئلة التحدي صح.", ok: st.best === window.QUIZ.length },
+      { n: "صاحبة سر", d: "شاركينا سر مكان جديد.", ok: st.sug >= 1 }
+    ];
+  }
+  function updateBadge() { var n = load(K.saved).length, b = $("savedCount"), t = $("tabCount"); if (b) b.textContent = n; if (t) t.textContent = n; }
+
+  // ---- UI parts ----
+  function saveBtn(id) { return '<button type="button" class="ghost" data-save="' + id + '">' + (has(K.saved, id) ? "✓ في حقيبتي" : "+ حطّه في حقيبتي") + '</button>'; }
+  function card(s) {
+    return '<article class="card r' + Math.max(0, REGIONS.indexOf(s.region)) + '"><h3><a href="#/site/' + s.id + '">' + esc(s.name) + '</a></h3>' +
+      '<div><span class="tag">' + esc(s.period) + '</span><span class="tag">' + esc(s.type) + '</span></div>' +
+      '<div class="meta">' + esc(s.region) + ' - ' + esc(s.year) + '</div><p>' + esc(s.summary) + '</p>' +
+      '<div><a class="btn" href="#/site/' + s.id + '">التفاصيل</a> ' + saveBtn(s.id) + '</div></article>';
+  }
+  function mapLink(s) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.mapQuery); }
+  function panel(h, body) { return '<div class="panel wrap"><div class="phead">' + glyph(VGLYPH[curView] || "eye", "big-gl") + '<h1>' + h + '</h1></div>' + body + '</div>'; }
+
+  // keep the cards in a list animated after search redraws
+  var views = {
+    home: function (app) {
+      var periods = []; SITES.forEach(function (s) { if (periods.indexOf(s.period) === -1) periods.push(s.period); });
+      var pod = placeOfDay(new Date());
+      app.innerHTML = '<section class="hero"><div class="sun"></div><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#f2c14e" stroke-width="1" stroke-dasharray="2 7"/><circle cx="100" cy="100" r="80" fill="none" stroke="#f2c14e" stroke-width=".6" stroke-dasharray="14 10" opacity=".6"/></svg>' +
+        '<div class="floaters" aria-hidden="true">' + ["eye", "ankh", "bird", "wave", "sun", "pyr", "eye", "ankh"].map(function (g, i) { return '<span class="fl f' + i + '">' + glyph(g) + '</span>'; }).join("") + '</div>' +
+        '<svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245a6b"/><stop offset="1" stop-color="#06131d"/></linearGradient><linearGradient id="dn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a3a"/><stop offset="1" stop-color="#030a12"/></linearGradient></defs>' +
+        '<path d="M0 250Q150 215 300 240T600 232 800 245V300H0z" fill="#0a2230"/>' +
+        '<polygon points="90,262 270,92 450,262" fill="url(#pg)" stroke="#f2c14e" stroke-opacity=".55"/><polygon points="360,262 520,150 680,262" fill="url(#pg)" stroke="#f2c14e" stroke-opacity=".45"/><polygon points="600,262 690,196 780,262" fill="url(#pg)" stroke="#f2c14e" stroke-opacity=".35"/>' +
+        '<path d="M0 262Q200 238 400 258T800 250V300H0z" fill="url(#dn)"/></svg>' +
+        '<div class="hero-in"><p class="kick">مشروع تخرج · أسرار مصر المنسية</p><h1>' + esc(cfg.name) + '</h1><p class="tag1">' + esc(cfg.tagline) + '</p><p class="tag2">' + esc(cfg.intro) + '</p>' +
+        '<p class="cta"><a class="btn gold" href="#/hunt">ابدئي رحلة الكنز</a><a class="btn line" href="#/map">افتحي الخريطة</a></p></div><button type="button" class="scrollcue" id="scrollcue" aria-label="انزلي">&#8964;</button></section>' +
+        '<div class="wrap"><div class="stats">' + [[SITES.length, "مكان منسي"], [window.TIMELINE.length, "حدث تاريخي"], [window.QUIZ.length, "سؤال تحدي"], [window.PROVERBS.length, "مثل وحكمة"]].map(function (x) { return '<div class="stat"><span class="count" data-to="' + x[0] + '">' + x[0] + '</span><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
+        '<h2 class="sec">أبواب الأسرار</h2><div class="tiles">' +
+        [["map", "خريطة الأسرار", "pin"], ["time", "رحلة عبر الزمن", "hour"], ["secrets", "أسرار الحجر", "eye"], ["quiz", "تحدّي الحارس", "shield"], ["hunt", "رحلة الكنز", "key"], ["ask", "اسأل الحجر", "mask"], ["sayings", "حِكَم الأولين", "scroll"], ["bag", "حقيبة المستكشفة", "bag"]].map(function (t) { return '<a href="#/' + t[0] + '" class="tile"' + (t[0] === "ask" ? ' id="rnd"' : '') + '>' + glyph(t[2]) + '<span>' + t[1] + '</span></a>'; }).join("") + '</div>' +
+        '<div class="panel potd" id="potd"><span class="tag">سر النهارده</span><h2><a href="#/site/' + pod.id + '">' + esc(pod.name) + '</a></h2><p>' + esc(pod.fun) + '</p></div>' +
+        '<h2 class="sec" id="list-top">كل الأماكن (' + SITES.length + ')</h2><div class="tools"><input type="search" id="q" placeholder="دوري على اسم أو منطقة..." aria-label="بحث">' +
+        '<select id="region" aria-label="المنطقة"><option value="">كل المناطق</option>' + REGIONS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join("") + '</select>' +
+        '<select id="period" aria-label="العصر"><option value="">كل العصور</option>' + periods.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join("") + '</select></div>' +
+        '<div class="grid" id="list"></div></div>';
+      function draw() {
+        var r = filterSites($("q").value, $("period").value, $("region").value);
+        $("list").innerHTML = r.length ? r.map(card).join("") : '<div class="empty" id="noresults">مفيش نتايج. جرّبي كلمة تانية أو <a href="#/suggest">شاركينا السر</a>.</div>';
+      }
+      $("q").addEventListener("input", draw); $("period").addEventListener("change", draw); $("region").addEventListener("change", draw);
+      draw();
+      $("scrollcue").addEventListener("click", function () { var t = $("list-top").previousElementSibling; (t || $("list-top")).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
+    },
+    site: function (app, id) {
+      var s = byId(id);
+      if (!s) { app.innerHTML = panel("الصفحة مش موجودة", '<a href="#/">رجوع للرئيسية</a>'); return; }
+      var ev = window.TIMELINE.filter(function (e) { return e.site === id; });
+      app.innerHTML = '<article class="panel wrap site"><a class="back" href="#/">← كل الأماكن</a><div class="phead">' + glyph("pyr", "big-gl") + '<h1>' + esc(s.name) + '</h1></div>' +
+        '<div><span class="tag">' + esc(s.period) + '</span><span class="tag">' + esc(s.type) + '</span><span class="tag">' + esc(s.region) + '</span></div>' +
+        '<p class="meta">' + esc(s.area) + ' - ' + esc(s.year) + '</p><p>' + esc(s.summary) + '</p>' +
+        '<h2>اللي اتأكدنا منه</h2><ul class="facts">' + s.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>' +
+        (ev.length ? '<h2>على خط الزمن</h2><ul class="evs">' + ev.map(function (e) { return '<li><strong>' + esc(e.label) + ':</strong> ' + esc(e.title) + '</li>'; }).join("") + '</ul>' : '') +
+        '<p class="warn">⚠ ' + esc(s.unverified) + '</p>' +
+        '<p><a class="btn" target="_blank" rel="noopener" href="' + mapLink(s) + '">افتحي الخريطة</a> ' + saveBtn(s.id) + ' ' +
+        '<button type="button" class="' + (has(K.visited, s.id) ? "on" : "ghost") + '" data-visit="' + s.id + '">' + (has(K.visited, s.id) ? "✓ زرته (+10 نقاط)" : "علّميه «زرته»") + '</button></p>' +
+        '<h2>المصادر</h2><ul class="srcs">' + s.sources.map(function (r) { return '<li>' + srcLink(r) + '</li>'; }).join("") + '</ul></article>';
+    },
+    map: function (app) {
+      app.innerHTML = panel("خريطة الأسرار", '<p class="meta">أماكن مصر السرية مقسّمة من الشمال للجنوب. دوسي على المكان تفتحيه.</p>' +
+        REGIONS.map(function (r, i) {
+          var l = SITES.filter(function (s) { return s.region === r; });
+          return '<section class="region" data-region="' + esc(r) + '"><h2><span class="num">' + (i + 1) + '</span> ' + esc(r) + ' <small>(' + l.length + ')</small></h2><div class="chips">' +
+            l.map(function (s) { return '<a class="chip" href="#/site/' + s.id + '">' + esc(s.name) + '<small>' + esc(s.year) + '</small></a>'; }).join("") + '</div></section>';
+        }).join("") + '<p class="meta">ترتيب المناطق تقريبي وده مش خريطة بالمسافات.</p>');
+    },
+    time: function (app) {
+      app.innerHTML = panel("رحلة عبر الزمن",
+        '<div class="machine"><h2>آلة الزمن</h2><p>اكتبي سنة وشوفي إيه اللي حواليها في أسرارنا.</p>' +
+        '<div class="tools"><input type="number" id="yr" value="1133" min="1" max="3000" aria-label="السنة">' +
+        '<select id="era" aria-label="ق.م أو م"><option value="1">م (ميلادي)</option><option value="-1">ق.م (قبل الميلاد)</option></select>' +
+        '<button type="button" id="go">انطلقي</button></div><div id="mres"></div></div>' +
+        '<h2>الخط الزمني</h2><ol class="tl" id="tl">' + sortedTimeline().map(function (e) {
+          return '<li class="tl-item"><span class="tl-year">' + esc(e.label) + (e.approx ? ' <em>(تقريبًا)</em>' : '') + '</span><div><strong>' + esc(e.title) + '</strong><p>' + esc(e.text) + '</p>' +
+            (e.site ? '<a href="#/site/' + e.site + '">' + esc(siteName(e.site)) + '</a> · ' : '') + srcLink(e.src) + '</div></li>';
+        }).join("") + '</ol>');
+      function show(e) { return '<strong>' + esc(e.label) + '</strong>: ' + esc(e.title) + (e.site ? ' (<a href="#/site/' + e.site + '">' + esc(siteName(e.site)) + '</a>)' : ''); }
+      $("go").addEventListener("click", function () {
+        var y = parseInt($("yr").value, 10) * parseInt($("era").value, 10), r = nearestEvents(y);
+        if (isNaN(y)) { $("mres").innerHTML = '<p class="err">اكتبي سنة صحيحة.</p>'; return; }
+        $("mres").innerHTML = (r.same.length ? '<p class="ok">في نفس السنة: ' + r.same.map(show).join("، ") + '</p>' : '<p class="meta">مفيش حدث مسجل عندنا في السنة دي بالظبط.</p>') +
+          (r.before ? '<p>آخر حدث قبلها: ' + show(r.before) + '</p>' : '<p>مفيش حدث قبلها في خطنا الزمني.</p>') +
+          (r.after ? '<p>أول حدث بعدها: ' + show(r.after) + '</p>' : '<p>مفيش حدث بعدها في خطنا الزمني.</p>');
+      });
+    },
+    secrets: function (app) {
+      var i = Math.floor(Math.random() * SITES.length);
+      function draw() {
+        var s = SITES[i];
+        $("factbox").innerHTML = '<p class="fact" id="facttext">' + esc(s.fun) + '</p><p class="meta">المصدر: ' + srcLink(s.sources[0]) + ' · <a href="#/site/' + s.id + '">' + esc(s.name) + '</a></p><p class="meta">' + (i + 1) + ' من ' + SITES.length + '</p>';
+      }
+      app.innerHTML = panel("أسرار الحجر", '<div id="factbox"></div><p><button type="button" id="nextfact">سر تاني</button></p>');
+      draw(); $("nextfact").addEventListener("click", function () { i = (i + 1) % SITES.length; draw(); });
+    },
+    quiz: function (app) {
+      var idx = 0, answers = [], Q = window.QUIZ;
+      function draw() {
+        var box = $("qbox");
+        if (idx >= Q.length) {
+          var n = scoreQuiz(answers), best = load(K.best)[0] || 0;
+          if (n > best) { best = n; save(K.best, [n]); }
+          box.innerHTML = '<p class="fact" id="score">نتيجتك: ' + n + ' من ' + Q.length + '</p><p>' + verdict(n, Q.length) + '</p><p class="meta">أحسن نتيجة على الجهاز: ' + best + ' (كل إجابة صح = 5 نقاط في حقيبتك)</p><p><button type="button" id="again">ابدئي من الأول</button></p>';
+          $("again").addEventListener("click", function () { idx = 0; answers = []; draw(); });
+          return;
+        }
+        var q = Q[idx];
+        box.innerHTML = '<div class="bar"><i style="width:' + Math.round(idx / Q.length * 100) + '%"></i></div><p class="meta">سؤال ' + (idx + 1) + ' من ' + Q.length + '</p><h2 class="qq">' + esc(q.q) + '</h2>' +
+          q.o.map(function (o, k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join("") + '<div id="fb"></div>';
+        var btns = box.querySelectorAll(".opt");
+        for (var b = 0; b < btns.length; b++) btns[b].addEventListener("click", function (e) {
+          var k = +e.currentTarget.getAttribute("data-k"); answers[idx] = k;
+          var all = box.querySelectorAll(".opt");
+          for (var j = 0; j < all.length; j++) { all[j].disabled = true; if (j === q.a) all[j].classList.add("right"); else if (j === k) all[j].classList.add("wrong"); }
+          var s = byId(q.site);
+          $("fb").innerHTML = '<p class="' + (k === q.a ? "ok" : "warn") + '">' + (k === q.a ? "صح! " : "غلط. ") + esc(q.why) + ' (<a target="_blank" rel="noopener" href="' + s.sources[0].u + '">' + esc(s.sources[0].t) + '</a>)</p><p><button type="button" id="nq">' + (idx + 1 === Q.length ? "شوفي النتيجة" : "السؤال اللي بعده") + '</button></p>';
+          $("nq").addEventListener("click", function () { idx++; draw(); });
+        });
+      }
+      app.innerHTML = panel("تحدّي الحارس", '<div id="qbox"></div>'); draw();
+    },
+    hunt: function (app) {
+      var solved = load(K.solved);
+      app.innerHTML = panel("رحلة الكنز", '<p class="meta">كل لغز بيوصفك مكان. اختاري الإجابة، وكل لغز صح = 15 نقطة. حلّيتي <span id="hc">' + solved.length + '</span> من ' + SITES.length + '.</p><div id="hl"></div>');
+      var opts = '<option value="">اختاري المكان</option>' + SITES.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
+      $("hl").innerHTML = SITES.map(function (s, i) {
+        var done = has(K.solved, s.id);
+        return '<div class="riddle" data-id="' + s.id + '"><p><strong>لغز ' + (i + 1) + ':</strong> ' + esc(s.clue) + '</p>' +
+          '<div class="tools"><select aria-label="إجابة لغز ' + (i + 1) + '"' + (done ? " disabled" : "") + '>' + opts + '</select><button type="button" class="chk"' + (done ? " disabled" : "") + '>تأكدي</button>' +
+          '<button type="button" class="ghost hint">تلميح</button></div><p class="res">' + (done ? '<span class="ok">اتحلّ: ' + esc(s.name) + '</span>' : '') + '</p></div>';
+      }).join("");
+      var rs = document.querySelectorAll(".riddle");
+      for (var r = 0; r < rs.length; r++) (function (el) {
+        var id = el.getAttribute("data-id");
+        el.querySelector(".hint").addEventListener("click", function () { el.querySelector(".res").innerHTML = '<span class="meta">تلميح: المكان في ' + esc(byId(id).region) + '.</span>'; });
+        el.querySelector(".chk").addEventListener("click", function () {
+          var v = el.querySelector("select").value;
+          if (!v) { el.querySelector(".res").innerHTML = '<span class="err">اختاري إجابة الأول.</span>'; return; }
+          if (v === id) {
+            var l = load(K.solved); if (l.indexOf(id) === -1) { l.push(id); save(K.solved, l); }
+            el.querySelector(".res").innerHTML = '<span class="ok">صح! ' + esc(byId(id).name) + ' (+15 نقطة)</span>';
+            el.querySelector("select").disabled = true; el.querySelector(".chk").disabled = true; $("hc").textContent = load(K.solved).length;
+          } else el.querySelector(".res").innerHTML = '<span class="err">مش دي. جرّبي تاني أو اطلبي تلميح.</span>';
+        });
+      })(rs[r]);
+    },
+    ask: function (app) {
+      var cur = pickRandom(), open = false;
+      function draw() {
+        $("mc").innerHTML = open
+          ? '<div class="mcard open"><span class="tag">' + esc(cur.region) + '</span><h2><a href="#/site/' + cur.id + '">' + esc(cur.name) + '</a></h2><p>' + esc(cur.summary) + '</p><p class="meta">' + esc(cur.year) + '</p></div>'
+          : '<button type="button" id="flip" class="mcard back"><span>' + glyph("eye", "mg") + 'سر مستخبّي</span><small>اضغطي علشان تكشفيه</small></button>';
+        if (!open) $("flip").addEventListener("click", function () { open = true; draw(); });
+      }
+      app.innerHTML = panel("اسأل الحجر", '<p class="meta">الحجر هيختارلك مكان عشوائي. اكشفي الكارت.</p><div id="mc"></div><p><button type="button" id="redraw" class="ghost">اسحبي كارت جديد</button></p>');
+      draw(); $("redraw").addEventListener("click", function () { cur = pickRandom(); open = false; draw(); });
+    },
+    sayings: function (app) {
+      app.innerHTML = panel("حِكَم الأولين", '<p class="meta">دوسي على المثل تشوفي معناه وحكايته. الحكايات المتداولة مش مؤكدة تاريخيًا ومتعلّمة كده.</p><div class="pgrid">' +
+        window.PROVERBS.map(function (p, i) {
+          return '<div class="pcard"><button type="button" class="ptoggle" data-i="' + i + '" aria-expanded="false">«' + esc(p.text) + '»</button><div class="pbody" id="pb' + i + '" hidden><p><strong>المعنى:</strong> ' + esc(p.meaning) + '</p><p>' + esc(p.story) + '</p>' +
+            (p.unverified ? '<p class="warn">⚠ الأصل غير مؤكد</p>' : '') + (p.site ? '<p><a href="#/site/' + p.site + '">' + esc(siteName(p.site)) + '</a></p>' : '') + '<p class="meta">المصدر: ' + srcLink(p.src) + '</p></div></div>';
+        }).join("") + '</div>');
+      var bs = app.querySelectorAll(".ptoggle");
+      for (var k = 0; k < bs.length; k++) bs[k].addEventListener("click", function (e) {
+        var i = e.currentTarget.getAttribute("data-i"), b = $("pb" + i); b.hidden = !b.hidden; e.currentTarget.setAttribute("aria-expanded", String(!b.hidden));
+      });
+    },
+    bag: function (app) {
+      var st = stats(), ids = load(K.saved), groups = groupByRegion(ids), n = 0;
+      app.innerHTML = panel("حقيبة المستكشفة",
+        '<div class="score"><div><span class="big count" id="pts" data-to="' + st.points + '">' + st.points + '</span> نقطة</div><div class="rank" id="rank">' + esc(st.rank) + '</div></div>' +
+        '<p class="meta">زرتي ' + st.visited.length + ' · ألغاز اتحلّت ' + st.solved.length + ' · أحسن نتيجة في التحدي ' + st.best + '</p>' +
+        '<h2>الأوسمة</h2><div class="badges">' + badges(st).map(function (b) { return '<div class="badge2 ' + (b.ok ? "got" : "") + '"><strong>' + (b.ok ? "✓ " : "") + esc(b.n) + '</strong><small>' + esc(b.d) + '</small></div>'; }).join("") + '</div>' +
+        '<h2>خطة الزيارة</h2>' + (groups.length ? '<p class="meta">مرتّبة من الشمال للجنوب. الأماكن في نفس المنطقة تتزار مع بعض. المسافات والمواصلات مش محسوبة.</p><ol class="route" id="route">' +
+          groups.map(function (g) { return '<li class="rgroup"><strong>' + esc(g.region) + '</strong><ul>' + g.sites.map(function (s) { n++; return '<li><span class="num">' + n + '</span><a href="#/site/' + s.id + '">' + esc(s.name) + '</a> <a class="meta" target="_blank" rel="noopener" href="' + mapLink(s) + '">خريطة</a> ' +
+            '<button type="button" class="ghost sm" data-visit="' + s.id + '">' + (has(K.visited, s.id) ? "✓ زرته" : "زرته") + '</button> <button type="button" class="ghost sm" data-save="' + s.id + '">شيله</button></li>'; }).join("") + '</ul></li>'; }).join("") + '</ol>'
+          : '<div class="empty" id="nosaved">الحقيبة فاضية. دوسي «حطّه في حقيبتي» على أي مكان.</div>'));
+    },
+    suggest: function (app) {
+      var l = load(K.sug);
+      app.innerHTML = '<div class="panel wrap"><h1>شاركينا سر</h1><p class="meta">الاقتراحات بتتحفظ على جهازك بس في النسخة دي (مفيش سيرفر).</p>' +
+        '<form id="sf" novalidate><label for="n">اسم المكان</label><input id="n"><div class="err" id="en"></div>' +
+        '<label for="a">المنطقة / المحافظة</label><input id="a"><div class="err" id="ea"></div>' +
+        '<label for="t">عن المكان</label><textarea id="t" rows="4"></textarea><div class="err" id="et"></div>' +
+        '<p><button type="submit">ابعتي السر</button></p></form><div id="msg"></div><h2>أسرارك</h2><ul id="sl">' +
+        l.map(function (x) { return '<li>' + esc(x.name) + ' - ' + esc(x.area) + '</li>'; }).join("") + '</ul></div>';
+      $("sf").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var o = { name: $("n").value, area: $("a").value, note: $("t").value }, errs = validateSuggestion(o);
+        $("en").textContent = errs.name || ""; $("ea").textContent = errs.area || ""; $("et").textContent = errs.note || "";
+        if (Object.keys(errs).length) return;
+        var cur = load(K.sug); cur.push(o); save(K.sug, cur);
+        $("msg").innerHTML = '<div class="ok" id="okmsg">شكرًا! السر اتحفظ.</div>';
+        $("sl").innerHTML += '<li>' + esc(o.name) + ' - ' + esc(o.area) + '</li>'; $("sf").reset();
+      });
+    },
+    about: function (app) {
+      app.innerHTML = panel("عن " + esc(cfg.name), '<p>مشروع تخرج بيعرّف الناس بآثار وأماكن في مصر قليل اللي يعرفها.</p>' +
+        '<p>كل معلومة معاها مصدر. لو معلومة مش مؤكدة بنكتب ده صراحة.</p><p class="warn">النسخة دي فيها ' + SITES.length + ' مكان. تقدري تضيفي مكان بسهولة: انسخي أي مكان في قسم SITES في الكود وعدّلي بياناته، وضيفي مصدر لكل معلومة.</p>');
+    }
+  };
+
+  function route() {
+    var h = location.hash.replace(/^#\/?/, ""), p = h.split("/"), name = p[0] || "home", app = $("app");
+    if (!views[name]) name = "home";
+    curView = name;
+    views[name](app, p[1]);
+    var links = document.querySelectorAll("nav a,.tabs a");
+    for (var i = 0; i < links.length; i++) links[i].classList.toggle("active", links[i].getAttribute("data-nav") === name);
+    curView = name; document.body.className = "v-" + name; document.body.classList.remove("menu-open");
+    observeReveal(app); runCounters();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target, sid = t.getAttribute && t.getAttribute("data-save"), vid = t.getAttribute && t.getAttribute("data-visit");
+    if (sid) { var on = toggleIn(K.saved, sid); updateBadge(); if (location.hash.indexOf("#/bag") === 0) route(); else t.textContent = on ? "✓ في حقيبتي" : "+ حطّه في حقيبتي"; }
+    if (vid) { toggleIn(K.visited, vid); route(); }
+  });
+
+  document.title = cfg.name + " - " + cfg.tagline;
+  $("brand").textContent = cfg.name;
+  $("foot").textContent = cfg.name + " - مشروع تخرج - المعلومات من المصادر المذكورة في كل صفحة";
+  window.addEventListener("hashchange", route);
+  var mb = $("menuBtn"); if (mb) mb.addEventListener("click", function () { var o = document.body.classList.toggle("menu-open"); mb.setAttribute("aria-expanded", String(o)); });
+  var pr = $("prog");
+  window.addEventListener("scroll", function () { var h = document.documentElement.scrollHeight - window.innerHeight; if (pr) pr.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%"; document.body.classList.toggle("scrolled", window.scrollY > 40); }, { passive: true });
+  updateBadge();
+  window.addEventListener("load", route);
+  window.__app = { norm: norm, filterSites: filterSites, validateSuggestion: validateSuggestion, scoreQuiz: scoreQuiz, sortedTimeline: sortedTimeline, nearestEvents: nearestEvents,
+    pickRandom: pickRandom, placeOfDay: placeOfDay, groupByRegion: groupByRegion, stats: stats, badges: badges, toggleIn: toggleIn, has: has, K: K, route: route, verdict: verdict };
+})();
+
+</script>
+
+</body>
+</html>
