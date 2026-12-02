@@ -234,6 +234,44 @@ form input,form textarea,form select{width:100%}
 #sf{padding:0}
 .panel>form#sf,.panel>#msg,.panel>#sl{box-sizing:border-box}
 
+
+/* ===== v5 additions ===== */
+.cinebtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);padding:0;font-size:1.2rem;cursor:pointer;line-height:1}
+.cinebtn[aria-pressed=true]{background:rgba(242,193,78,.25);box-shadow:0 0 14px rgba(242,193,78,.5)}
+#cine{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle 260px at var(--cx,50%) var(--cy,40%),rgba(255,214,130,.22) 0,rgba(255,214,130,.06) 55%,transparent 100%),radial-gradient(ellipse at var(--cx,50%) var(--cy,40%),transparent 0,rgba(0,0,0,.35) 45%,rgba(0,0,0,.82) 100%)}
+body.cine #cine{opacity:1}
+nav a{font-size:1.5rem}
+@media(min-width:1000px){nav a{font-size:.9rem}}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(600px 400px at 60% 20%,#0f3a4d,#06131d);margin:14px 0}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapbox .land{fill:rgba(242,193,78,.07);stroke:var(--gold);stroke-opacity:.5}
+.mapbox .nile{fill:none;stroke:var(--tq);stroke-opacity:.7;stroke-linejoin:round}
+.mapbox .grid{stroke:rgba(255,255,255,.05)}
+.pin{cursor:pointer;outline:none}
+.pin circle{fill:var(--gold);stroke:#2a1c00;transition:fill .2s}
+.pin.cl circle{fill:var(--tq2)}
+.pin text{fill:#2a1c00;font-weight:800;text-anchor:middle;pointer-events:none;font-family:inherit}
+.pin.sel circle,.pin:focus circle,.pin:hover circle{fill:#fff}
+.zoombar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.zoombar button{padding:6px 14px;font-size:.9rem}
+.pdetail{margin:10px 0 18px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.pdetail h3{margin:0 0 6px;color:var(--gold2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legend button{display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);cursor:pointer;font-size:.9rem}
+.legend b{background:var(--gold);color:#2a1c00;border-radius:50%;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.stepbox button.opt2{display:block;width:100%;text-align:start;margin:8px 0;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);cursor:pointer}
+.stepbox button.opt2:hover,.stepbox button.opt2:focus{background:rgba(242,193,78,.16)}
+.steps{color:var(--mut);font-size:.9rem}
+.clue{padding:10px 14px;margin:8px 0;border-inline-start:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:10px}
+.sharebar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sharebar a,.sharebar button{padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold2);text-decoration:none;cursor:pointer;font-size:.95rem}
+.sharebar a:hover,.sharebar button:hover{background:rgba(242,193,78,.15)}
+.dyk{margin:24px auto;padding:20px 22px;border-radius:24px;border:1px dashed var(--gold);background:rgba(242,193,78,.08)}
+.dyk h2{margin:0 0 6px;font-size:1.3rem;color:var(--gold2)}
+.ba{position:relative;overflow:hidden;border-radius:16px;margin:10px 0;user-select:none}
+.ba img{display:block;width:100%;height:auto}
+.ba .batop{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba input{position:absolute;bottom:8px;left:5%;width:90%}
 </style>
 </head>
 <body>
@@ -242,12 +280,15 @@ form input,form textarea,form select{width:100%}
 <header class="top">
   <a class="brand" href="#/" id="brand"></a>
   <a class="bagpill" href="#/bag" aria-label="حقيبتي"><svg class="gl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h32l-3 24H11zM16 18v-4a8 8 0 0116 0v4"/></svg><span id="tabCount" class="badge">0</span></a>
+  <button type="button" id="cineBtn" class="cinebtn" aria-pressed="false" aria-label="وضع السينما" title="وضع السينما"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 28A15 15 0 0 1 30 6z"/></svg></button>
   <button type="button" id="menuBtn" class="menubtn" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav>
     <a href="#/" data-nav="home">الرئيسية</a>
     <a href="#/map" data-nav="map">خريطة الأسرار</a>
     <a href="#/time" data-nav="time">رحلة عبر الزمن</a>
     <a href="#/secrets" data-nav="secrets">أسرار الحجر</a>
+    <a href="#/trip" data-nav="trip">اختاري رحلتك</a>
+    <a href="#/guess" data-nav="guess">خمّني المكان</a>
     <a href="#/quiz" data-nav="quiz">تحدّي الحارس</a>
     <a href="#/hunt" data-nav="hunt">رحلة الكنز</a>
     <a href="#/ask" data-nav="ask">اسأل الحجر</a>
@@ -257,6 +298,7 @@ form input,form textarea,form select{width:100%}
     <a href="#/about" data-nav="about">عن المشروع</a>
   </nav>
 </header>
+<div id="cine" aria-hidden="true"></div>
 <main id="app" tabindex="-1"></main>
 <footer><span id="foot"></span></footer>
 <script>
@@ -527,6 +569,26 @@ window.SITES = [
     ],
     unverified: "ده موقع طبيعي مش أثري، دخل هنا لأنه من أسرار مصر المنسية. مواعيد الزيارة غير مؤكدة."
   }
+,
+  {
+    id: "red-pyramid", from: "2026-12-09", name: "الهرم الأحمر (دهشور)", area: "دهشور، جنوب القاهرة", region: "جنوب القاهرة",
+    period: "فرعوني", type: "هرم", year: "الأسرة الرابعة (عهد سنفرو)", mapQuery: "Red Pyramid Dahshur",
+    summary: "أكبر هرم في دهشور، وأول محاولة ناجحة لهرم أملس الجوانب.",
+    fun: "الهرم الأحمر هو أول محاولة ناجحة لبناء هرم أملس الجوانب في مصر.",
+    clue: "أنا أعلى هرم في دهشور، واسمي من لون أحجاري المحمرّة. أنا مين؟",
+    facts: [
+      "بناه الملك سنفرو في دهشور، وهو من الأسرة الرابعة.",
+      "هو أكبر هرم في جبانة دهشور، وأول محاولة ناجحة لهرم أملس الجوانب.",
+      "اسمه «الأحمر» بسبب لون أحجاره المحمرّة، لكن ده مكانش لونه الأصلي.",
+      "ارتفاعه حوالي 105 متر، وطول ضلع قاعدته حوالي 220 متر، وزاوية ميله حوالي 43 درجة و22 دقيقة.",
+      "السكان المحليين بيسمّوه «الهرم الوطواط»."
+    ],
+    sources: [
+      { t: "المجلس الأعلى للآثار - الهرم الأحمر", u: "https://egymonuments.gov.eg/en/monuments/the-red-pyramid/" },
+      { t: "Wikipedia - Red Pyramid", u: "https://en.wikipedia.org/wiki/Red_Pyramid" }
+    ],
+    unverified: "مواعيد الزيارة وسعر التذكرة غير مؤكدة. اتأكدي من المصدر الرسمي قبل ما تروحي."
+  }
 ];
 
 // خط زمني. year بالسالب = قبل الميلاد. approx = تاريخ تقريبي.
@@ -587,6 +649,11 @@ window.PROVERBS = [
 <script>
 (function () {
   var cfg = window.SITE_CONFIG, SITES = window.SITES, REGIONS = window.REGIONS;
+  // أماكن ليها تاريخ نشر "from" مبتظهرش إلا لما التاريخ ده يجي (مكان جديد كل أسبوع).
+  SITES = SITES.filter(function (x) { return !x.from || new Date(x.from + "T00:00:00") <= new Date(); });
+  window.SITES = SITES;
+  var GEO = { "beit-el-kritliyya": [30.0287, 31.2493], "mashhad-sayyida-ruqayya": [30.0302, 31.2520], "jafari-and-atika": [30.0198, 31.2574], "shagarat-al-durr": [30.0187, 31.2589], "bayt-al-suhaymi": [30.0505, 31.2623], "bent-pyramid": [29.7903, 31.2094], "red-pyramid": [29.8083, 31.2058], "meidum-pyramid": [29.3886, 31.1572], "beni-hasan": [27.9317, 30.8758], "tuna-el-gebel": [27.7735, 30.7335], "temple-of-hibis": [25.4894, 30.5517], "al-bagawat": [25.4658, 30.5528], "shali-siwa": [29.2046, 25.5195], "wadi-al-hitan": [29.2686, 30.0364] };
+  var K2 = { guess: "ta_guess" };
   var K = { saved: "ta_saved", visited: "ta_visited", solved: "ta_solved", best: "ta_best", sug: "ta_suggestions" };
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -618,7 +685,7 @@ window.PROVERBS = [
   };
   function glyph(n, cls) { return '<svg class="gl ' + (cls || "") + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GP[n] || GP.eye) + '</svg>'; }
   var curView = "home";
-  var VGLYPH = { map: "pin", time: "hour", secrets: "eye", quiz: "shield", hunt: "key", ask: "mask", sayings: "scroll", bag: "bag", suggest: "plus", about: "ankh", site: "pyr" };
+  var VGLYPH = { map: "pin", time: "hour", secrets: "eye", quiz: "shield", hunt: "key", ask: "mask", sayings: "scroll", bag: "bag", suggest: "plus", about: "ankh", site: "pyr", trip: "sun", guess: "q" };
   function observeReveal(root) {
     var els = (root || document).querySelectorAll(".card,.tl-item,.riddle,.pcard,.chip,.badge2,.tile,.region,.potd,.machine,.rgroup,.stat,.warn.big2");
     var io = (!REDUCED && "IntersectionObserver" in window) ? new IntersectionObserver(function (en) {
@@ -686,7 +753,7 @@ window.PROVERBS = [
   var RANKS = [[120, "حارس الحجر"], [60, "صائد أسرار"], [20, "كشّاف آثار"], [0, "مبتدئ في الاستكشاف"]];
   function stats() {
     var visited = load(K.visited), solved = load(K.solved), best = load(K.best)[0] || 0, sug = load(K.sug).length;
-    var pts = visited.length * 10 + solved.length * 15 + best * 5 + Math.min(sug, 3) * 5;
+    var pts = visited.length * 10 + solved.length * 15 + best * 5 + Math.min(sug, 3) * 5 + load("ta_guess").length * 10;
     var rank = RANKS.filter(function (r) { return pts >= r[0]; })[0][1];
     return { visited: visited, solved: solved, best: best, sug: sug, points: pts, rank: rank };
   }
@@ -705,6 +772,45 @@ window.PROVERBS = [
     ];
   }
   function updateBadge() { var n = load(K.saved).length, b = $("savedCount"), t = $("tabCount"); if (b) b.textContent = n; if (t) t.textContent = n; }
+
+
+  // ---- v5 helpers ----
+  function siteUrl(id) { return location.origin + location.pathname + "#/site/" + id; }
+  function shareBar(s) {
+    var u = siteUrl(s.id), t = s.name + " - " + s.fun + "\n" + u;
+    return '<div class="sharebar"><a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(t) + '">&#128172; واتساب</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '">فيسبوك</a>' +
+      (navigator.share ? '<button type="button" data-nshare="' + s.id + '">مشاركة...</button>' : '') + '</div>';
+  }
+  function weekSite() { var d = Math.floor((Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000 + 3) / 7); return SITES[d % SITES.length]; }
+  function narration(s) { return s.name + ". " + s.summary + " " + s.facts.join(" ") + " " + s.unverified; }
+  function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
+  function speakSite(s, btn) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { btn.textContent = "جهازك مش بيدعم القراءة الصوتية"; return; }
+    if (window.speechSynthesis.speaking) { stopSpeech(); btn.textContent = "&#127911; اسمعي الحكاية".replace("&#127911;", "\uD83C\uDFA7"); return; }
+    var u = new SpeechSynthesisUtterance(narration(s)); u.lang = "ar-EG"; u.rate = 0.92;
+    u.onend = function () { btn.textContent = "\uD83C\uDFA7 اسمعي الحكاية"; };
+    btn.textContent = "\u23F9 وقّفي القراءة"; window.speechSynthesis.speak(u);
+  }
+  function maskFor(s, text) {
+    var skip = ["مقابر", "معبد", "جبانة", "هرم", "الهرم", "قلعة", "ضريح", "قبة", "قبّة", "بيت", "مشهد", "وادي", "الجعفري"];
+    var words = s.name.split("(")[0].split(/\s+/).filter(function (w) { return w.length >= 4 && skip.indexOf(w) === -1; });
+    words.forEach(function (w) { var st = w.replace(/^ال/, ""); if (st.length >= 3) text = text.split(st).join("\u2592\u2592\u2592"); });
+    return text;
+  }
+  function project(lon, lat) { return [(lon - 24.5) * 53, (32 - lat) * 60]; }
+  var EGY = [[25.0, 31.6], [27.0, 31.3], [29.0, 30.9], [29.9, 31.2], [31.0, 31.6], [32.3, 31.3], [34.2, 31.3], [34.9, 29.5], [34.25, 27.75], [32.55, 29.95], [33.8, 27.25], [35.5, 23.5], [36.9, 22.0], [25.0, 22.0]];
+  var NILE = [[32.9, 24.1], [32.65, 25.7], [32.7, 26.15], [31.7, 26.55], [31.18, 27.18], [30.74, 28.1], [31.1, 29.07], [31.24, 30.04], [31.3, 30.2], [31.5, 30.9], [31.8, 31.4]];
+  function pts(a) { return a.map(function (p) { var q = project(p[0], p[1]); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
+  function viewFor(ids) {
+    var W = 662, H = 630;
+    if (!ids) return [0, 0, W, H];
+    var xs = [], ys = [];
+    ids.forEach(function (id) { var g = GEO[id]; if (g) { var p = project(g[1], g[0]); xs.push(p[0]); ys.push(p[1]); } });
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs), miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var w = Math.max((maxx - minx) * 1.8, (maxy - miny) * 1.8 * W / H, 4), h = w * H / W;
+    return [(minx + maxx) / 2 - w / 2, (miny + maxy) / 2 - h / 2, w, h];
+  }
 
   // ---- UI parts ----
   function saveBtn(id) { return '<button type="button" class="ghost" data-save="' + id + '">' + (has(K.saved, id) ? "✓ في حقيبتي" : "+ حطّه في حقيبتي") + '</button>'; }
@@ -732,7 +838,9 @@ window.PROVERBS = [
         '<p class="cta"><a class="btn gold" href="#/hunt">ابدئي رحلة الكنز</a><a class="btn line" href="#/map">افتحي الخريطة</a></p></div><button type="button" class="scrollcue" id="scrollcue" aria-label="انزلي">&#8964;</button></section>' +
         '<div class="wrap"><div class="stats">' + [[SITES.length, "مكان منسي"], [window.TIMELINE.length, "حدث تاريخي"], [window.QUIZ.length, "سؤال تحدي"], [window.PROVERBS.length, "مثل وحكمة"]].map(function (x) { return '<div class="stat"><span class="count" data-to="' + x[0] + '">' + x[0] + '</span><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
         '<h2 class="sec">أبواب الأسرار</h2><div class="tiles">' +
-        [["map", "خريطة الأسرار", "pin"], ["time", "رحلة عبر الزمن", "hour"], ["secrets", "أسرار الحجر", "eye"], ["quiz", "تحدّي الحارس", "shield"], ["hunt", "رحلة الكنز", "key"], ["ask", "اسأل الحجر", "mask"], ["sayings", "حِكَم الأولين", "scroll"], ["bag", "حقيبة المستكشفة", "bag"]].map(function (t) { return '<a href="#/' + t[0] + '" class="tile"' + (t[0] === "ask" ? ' id="rnd"' : '') + '>' + glyph(t[2]) + '<span>' + t[1] + '</span></a>'; }).join("") + '</div>' +
+        [["map", "خريطة الأسرار", "pin"], ["trip", "اختاري رحلتك", "sun"], ["guess", "خمّني المكان", "q"], ["time", "رحلة عبر الزمن", "hour"], ["secrets", "أسرار الحجر", "eye"], ["quiz", "تحدّي الحارس", "shield"], ["hunt", "رحلة الكنز", "key"], ["ask", "اسأل الحجر", "mask"], ["sayings", "حِكَم الأولين", "scroll"], ["bag", "حقيبة المستكشفة", "bag"]].map(function (t) { return '<a href="#/' + t[0] + '" class="tile"' + (t[0] === "ask" ? ' id="rnd"' : '') + '>' + glyph(t[2]) + '<span>' + t[1] + '</span></a>'; }).join("") + '</div>' +
+        '<div class="dyk" id="dyk"></div>' +
+        '<div class="panel potd" id="wk"><span class="tag">سر الأسبوع</span><h2><a href="#/site/' + weekSite().id + '">' + esc(weekSite().name) + '</a></h2><p>' + esc(weekSite().summary) + '</p><p class="meta">بيتغيّر كل أسبوع. أماكن جديدة بتتضاف تدريجيًا.</p></div>' +
         '<div class="panel potd" id="potd"><span class="tag">سر النهارده</span><h2><a href="#/site/' + pod.id + '">' + esc(pod.name) + '</a></h2><p>' + esc(pod.fun) + '</p></div>' +
         '<h2 class="sec" id="list-top">كل الأماكن (' + SITES.length + ')</h2><div class="tools"><input type="search" id="q" placeholder="دوري على اسم أو منطقة..." aria-label="بحث">' +
         '<select id="region" aria-label="المنطقة"><option value="">كل المناطق</option>' + REGIONS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join("") + '</select>' +
@@ -744,6 +852,7 @@ window.PROVERBS = [
       }
       $("q").addEventListener("input", draw); $("period").addEventListener("change", draw); $("region").addEventListener("change", draw);
       draw();
+      (function () { var d = $("dyk"); function roll() { var x = pickRandom(); d.innerHTML = '<h2>\uD83C\uDFFA هل تعرفي؟</h2><p class="fact">' + esc(x.fun) + '</p><p class="meta">المصدر: ' + srcLink(x.sources[0]) + ' \u00B7 <a href="#/site/' + x.id + '">' + esc(x.name) + '</a></p><button type="button" class="ghost" id="dykb">سر تاني</button>'; $("dykb").addEventListener("click", roll); } roll(); })();
       $("scrollcue").addEventListener("click", function () { var t = $("list-top").previousElementSibling; (t || $("list-top")).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
     },
     site: function (app, id) {
@@ -758,15 +867,115 @@ window.PROVERBS = [
         '<p class="warn">⚠ ' + esc(s.unverified) + '</p>' +
         '<p><a class="btn" target="_blank" rel="noopener" href="' + mapLink(s) + '">افتحي الخريطة</a> ' + saveBtn(s.id) + ' ' +
         '<button type="button" class="' + (has(K.visited, s.id) ? "on" : "ghost") + '" data-visit="' + s.id + '">' + (has(K.visited, s.id) ? "✓ زرته (+10 نقاط)" : "علّميه «زرته»") + '</button></p>' +
+        '<p><button type="button" class="ghost" id="listen">\uD83C\uDFA7 اسمعي الحكاية</button></p>' + shareBar(s) +
+        (s.ba ? '<h2>قبل وبعد</h2><div class="ba" id="ba"><img src="' + esc(s.ba.after) + '" alt="دلوقتي"><div class="batop"><img src="' + esc(s.ba.before) + '" alt="زمان"></div><input type="range" min="0" max="100" value="50" aria-label="شريط المقارنة"></div><p class="meta">' + esc(s.ba.credit || "") + '</p>' : '') +
         '<h2>المصادر</h2><ul class="srcs">' + s.sources.map(function (r) { return '<li>' + srcLink(r) + '</li>'; }).join("") + '</ul></article>';
+      stopSpeech();
+      $("listen").addEventListener("click", function () { speakSite(s, this); });
+      var ns = app.querySelector("[data-nshare]"); if (ns) ns.addEventListener("click", function () { navigator.share({ title: s.name, text: s.fun, url: siteUrl(s.id) }).catch(function () {}); });
+      var ba = $("ba"); if (ba) ba.querySelector("input").addEventListener("input", function () { ba.querySelector(".batop").style.clipPath = "inset(0 " + (100 - this.value) + "% 0 0)"; });
     },
     map: function (app) {
-      app.innerHTML = panel("خريطة الأسرار", '<p class="meta">أماكن مصر السرية مقسّمة من الشمال للجنوب. دوسي على المكان تفتحيه.</p>' +
+      var cur = null, zoom = null;
+      app.innerHTML = panel("خريطة الأسرار", '<p class="meta">دوسي على دبّوس تفتحي صفحة المكان. الدبوس الفيروزي معناه كذا مكان قريبين: دوسي عليه يقرّب. الرسم مبسّط والمواقع تقريبية.</p><div class="zoombar" id="zb"></div><div class="mapbox"><svg id="msvg" role="img" aria-label="خريطة مصر فيها أماكن الموقع"></svg></div><div id="pd"></div><div class="legend" id="lg"></div>' +
         REGIONS.map(function (r, i) {
           var l = SITES.filter(function (s) { return s.region === r; });
           return '<section class="region" data-region="' + esc(r) + '"><h2><span class="num">' + (i + 1) + '</span> ' + esc(r) + ' <small>(' + l.length + ')</small></h2><div class="chips">' +
             l.map(function (s) { return '<a class="chip" href="#/site/' + s.id + '">' + esc(s.name) + '<small>' + esc(s.year) + '</small></a>'; }).join("") + '</div></section>';
         }).join("") + '<p class="meta">ترتيب المناطق تقريبي وده مش خريطة بالمسافات.</p>');
+      var geoSites = SITES.filter(function (x) { return GEO[x.id]; });
+      function detail(id) {
+        cur = id; var s = byId(id);
+        $("pd").innerHTML = '<div class="pdetail"><h3>' + esc(s.name) + '</h3><div><span class="tag">' + esc(s.period) + '</span><span class="tag">' + esc(s.region) + '</span></div><p>' + esc(s.summary) + '</p><p><a class="btn gold" href="#/site/' + s.id + '">افتحي الصفحة</a> <a class="btn line" target="_blank" rel="noopener" href="' + mapLink(s) + '">خريطة جوجل</a></p></div>';
+        draw();
+      }
+      function draw() {
+        var ids = zoom ? zoom : null, v = viewFor(ids), w = v[2], r = w * 0.0235, svg = $("msvg");
+        svg.setAttribute("viewBox", v.map(function (n) { return n.toFixed(2); }).join(" "));
+        var out = '<rect x="' + v[0] + '" y="' + v[1] + '" width="' + w + '" height="' + v[3] + '" fill="none"/>';
+        if (!zoom) out += '<polygon class="land" stroke-width="' + (w * 0.003) + '" points="' + pts(EGY) + '"/><polyline class="nile" stroke-width="' + (w * 0.006) + '" points="' + pts(NILE) + '"/>';
+        var show = zoom ? geoSites.filter(function (x) { return zoom.indexOf(x.id) !== -1; }) : geoSites, groups = [];
+        show.forEach(function (x, idx) {
+          var p = project(GEO[x.id][1], GEO[x.id][0]), g = null;
+          groups.forEach(function (c) { if (!g && Math.abs(c.x - p[0]) < r * 2 && Math.abs(c.y - p[1]) < r * 2) g = c; });
+          if (g) g.ids.push(x.id); else groups.push({ x: p[0], y: p[1], ids: [x.id] });
+        });
+        if (zoom && groups.length === 1 && groups[0].ids.length > 1) {
+          var g0 = groups[0]; groups = g0.ids.map(function (id, k) { var a = k / g0.ids.length * 6.2832; return { x: g0.x + Math.cos(a) * r * 1.9, y: g0.y + Math.sin(a) * r * 1.9, ids: [id] }; });
+        }
+        groups.forEach(function (c) {
+          var n = geoSites.indexOf(byId(c.ids[0])) + 1, multi = c.ids.length > 1;
+          out += '<g class="pin' + (multi ? ' cl' : '') + (c.ids.indexOf(cur) !== -1 ? ' sel' : '') + '" tabindex="0" role="button" data-ids="' + c.ids.join(",") + '" aria-label="' + esc(multi ? c.ids.length + " أماكن" : byId(c.ids[0]).name) + '"><circle cx="' + c.x + '" cy="' + c.y + '" r="' + r + '" stroke-width="' + (w * 0.002) + '"/><text x="' + c.x + '" y="' + (c.y + r * 0.35) + '" font-size="' + (r * 1.05) + '">' + (multi ? c.ids.length : n) + '</text></g>';
+        });
+        svg.innerHTML = out;
+        var pn = svg.querySelectorAll(".pin");
+        for (var i = 0; i < pn.length; i++) (function (el) {
+          function act() { var ids = el.getAttribute("data-ids").split(","); if (ids.length > 1 && ids.length !== (zoom || []).length) { zoom = ids; cur = null; $("pd").innerHTML = ""; draw(); } else detail(ids[0]); }
+          el.addEventListener("click", act); el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+        })(pn[i]);
+      }
+      $("zb").innerHTML = '<button type="button" class="on" data-z="">كل مصر</button>' + REGIONS.map(function (r) { return '<button type="button" class="ghost" data-z="' + esc(r) + '">' + esc(r) + '</button>'; }).join("");
+      var zb = $("zb").querySelectorAll("button");
+      for (var b = 0; b < zb.length; b++) zb[b].addEventListener("click", function () {
+        var r = this.getAttribute("data-z");
+        zoom = r ? geoSites.filter(function (x) { return x.region === r; }).map(function (x) { return x.id; }) : null; if (zoom && !zoom.length) zoom = null;
+        for (var k = 0; k < zb.length; k++) zb[k].className = zb[k] === this ? "on" : "ghost";
+        cur = null; $("pd").innerHTML = ""; draw();
+      });
+      $("lg").innerHTML = geoSites.map(function (x, i) { return '<button type="button" data-id="' + x.id + '"><b>' + (i + 1) + '</b>' + esc(x.name.split("(")[0]) + '</button>'; }).join("");
+      var lb = $("lg").querySelectorAll("button");
+      for (var l = 0; l < lb.length; l++) lb[l].addEventListener("click", function () { detail(this.getAttribute("data-id")); });
+      draw();
+    },
+    trip: function (app) {
+      var A = { region: null, period: null };
+      var regionOpts = [["قريب من القاهرة", ["القاهرة"]], ["جنوب القاهرة", ["جنوب القاهرة"]], ["مصر الوسطى", ["مصر الوسطى"]], ["مغامرة في الواحات والصحراء", ["الواحات والصحراء الغربية"]], ["أي مكان", REGIONS]];
+      var periods = []; SITES.forEach(function (x) { if (periods.indexOf(x.period) === -1) periods.push(x.period); });
+      function step1() {
+        app.innerHTML = panel("اختاري رحلتك", '<div class="stepbox"><p class="steps">الخطوة 1 من 2</p><h2>عايزة تروحي فين؟</h2><p class="meta">بنفترض إنك بتبدأي من القاهرة. الترشيح بالمنطقة بس، مش حساب مسافات أو وقت.</p>' +
+          regionOpts.map(function (o, i) { return '<button type="button" class="opt2" data-i="' + i + '">' + esc(o[0]) + '</button>'; }).join("") + '</div>');
+        var bs = app.querySelectorAll(".opt2");
+        for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () { A.region = regionOpts[+this.getAttribute("data-i")]; step2(); });
+      }
+      function step2() {
+        var avail = periods.filter(function (p) { return SITES.some(function (x) { return x.period === p && A.region[1].indexOf(x.region) !== -1; }); });
+        app.innerHTML = panel("اختاري رحلتك", '<div class="stepbox"><p class="steps">الخطوة 2 من 2</p><h2>بتحبي أنهي عصر؟</h2>' +
+          avail.map(function (p, i) { return '<button type="button" class="opt2" data-p="' + esc(p) + '">' + esc(p) + '</button>'; }).join("") + '<button type="button" class="opt2" data-p="">أي عصر</button></div>');
+        var bs = app.querySelectorAll(".opt2");
+        for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () { A.period = this.getAttribute("data-p"); result(); });
+      }
+      function result() {
+        var l = SITES.filter(function (x) { return A.region[1].indexOf(x.region) !== -1 && (!A.period || x.period === A.period); });
+        app.innerHTML = panel("رحلتك المقترحة", '<p class="meta">اخترتي: ' + esc(A.region[0]) + ' - ' + esc(A.period || "أي عصر") + '. لقينا ' + l.length + ' مكان.</p><div class="grid" id="tr"></div><p><button type="button" id="again">ابدئي من الأول</button></p>');
+        $("tr").innerHTML = l.map(card).join("") || '<div class="empty">مفيش مكان بالاختيار ده. جرّبي اختيار تاني.</div>';
+        $("again").addEventListener("click", step1);
+        observeReveal(app);
+      }
+      step1();
+    },
+    guess: function (app) {
+      var pool = SITES.slice(), cur, shown, done;
+      function clues(s) { return [s.clue, "المنطقة: " + s.region + ".", "العصر: " + s.period + ".", "النوع: " + s.type + "."].concat(s.facts.map(function (f) { return maskFor(s, f); })); }
+      function round() {
+        cur = pickRandom(); shown = 1; done = false; draw();
+      }
+      function draw() {
+        var cs = clues(cur), solved = load(K2.guess);
+        app.innerHTML = panel("خمّني المكان", '<p class="meta">بنكشفلك تلميحات واحدة واحدة. كل ما تحتاجي تلميحات أكتر، نقاطك أقل. مكان صح = 10 نقاط في حقيبتك (مرة لكل مكان). خمّنتي صح: <span id="gc">' + solved.length + '</span> من ' + SITES.length + '.</p>' +
+          '<div id="cl">' + cs.slice(0, shown).map(function (c, i) { return '<div class="clue"><strong>تلميح ' + (i + 1) + ':</strong> ' + esc(c) + '</div>'; }).join("") + '</div>' +
+          '<div class="tools"><select id="gs" aria-label="خمّني"><option value="">اختاري المكان</option>' + SITES.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join("") + '</select><button type="button" id="gok">خمّنت</button>' +
+          (shown < cs.length ? '<button type="button" class="ghost" id="gmore">تلميح تاني</button>' : '') + '<button type="button" class="ghost" id="gnew">مكان تاني</button></div><div id="gr"></div>');
+        $("gmore") && $("gmore").addEventListener("click", function () { shown++; draw(); });
+        $("gnew").addEventListener("click", round);
+        $("gok").addEventListener("click", function () {
+          var v = $("gs").value; if (!v) { $("gr").innerHTML = '<span class="err">اختاري إجابة الأول.</span>'; return; }
+          if (v === cur.id) {
+            var l = load(K2.guess), first = l.indexOf(cur.id) === -1; if (first) { l.push(cur.id); save(K2.guess, l); }
+            $("gr").innerHTML = '<div class="ok">صح! ' + esc(cur.name) + (first ? " (+10 نقاط)" : "") + ' - <a href="#/site/' + cur.id + '">افتحي الصفحة</a></div>'; $("gc").textContent = load(K2.guess).length;
+          } else $("gr").innerHTML = '<span class="err">مش ده. جرّبي تاني أو اطلبي تلميح.</span>';
+        });
+      }
+      round();
     },
     time: function (app) {
       app.innerHTML = panel("رحلة عبر الزمن",
@@ -882,7 +1091,7 @@ window.PROVERBS = [
     },
     suggest: function (app) {
       var l = load(K.sug);
-      app.innerHTML = '<div class="panel wrap"><h1>شاركينا سر</h1><p class="meta">الاقتراحات بتتحفظ على جهازك بس في النسخة دي (مفيش سيرفر).</p>' +
+      app.innerHTML = '<div class="panel wrap"><h1>شاركينا سر</h1><p class="meta">الاقتراح بيتحفظ على جهازك، وبعدها فيه زرار يبعته لفريق المشروع على GitHub (محتاج حساب GitHub مجاني).</p>' +
         '<form id="sf" novalidate><label for="n">اسم المكان</label><input id="n"><div class="err" id="en"></div>' +
         '<label for="a">المنطقة / المحافظة</label><input id="a"><div class="err" id="ea"></div>' +
         '<label for="t">عن المكان</label><textarea id="t" rows="4"></textarea><div class="err" id="et"></div>' +
@@ -894,7 +1103,9 @@ window.PROVERBS = [
         $("en").textContent = errs.name || ""; $("ea").textContent = errs.area || ""; $("et").textContent = errs.note || "";
         if (Object.keys(errs).length) return;
         var cur = load(K.sug); cur.push(o); save(K.sug, cur);
-        $("msg").innerHTML = '<div class="ok" id="okmsg">شكرًا! السر اتحفظ.</div>';
+        var body = "المكان: " + o.name + "\nالمنطقة: " + o.area + "\nعنه: " + o.note;
+        var link = "https://github.com/farah200521/sir-hagar/issues/new?title=" + encodeURIComponent("اقتراح مكان: " + o.name) + "&body=" + encodeURIComponent(body);
+        $("msg").innerHTML = '<div class="ok" id="okmsg">شكرًا! السر اتحفظ على جهازك. علشان توصلنا فعلًا: <a target="_blank" rel="noopener" href="' + link + '">ابعتيه لفريق المشروع (محتاج حساب GitHub)</a></div>';
         $("sl").innerHTML += '<li>' + esc(o.name) + ' - ' + esc(o.area) + '</li>'; $("sf").reset();
       });
     },
@@ -911,7 +1122,8 @@ window.PROVERBS = [
     views[name](app, p[1]);
     var links = document.querySelectorAll("nav a,.tabs a");
     for (var i = 0; i < links.length; i++) links[i].classList.toggle("active", links[i].getAttribute("data-nav") === name);
-    curView = name; document.body.className = "v-" + name; document.body.classList.remove("menu-open");
+    var wasCine = document.body.classList.contains("cine"); stopSpeech();
+    curView = name; document.body.className = "v-" + name + (wasCine ? " cine" : ""); document.body.classList.remove("menu-open");
     observeReveal(app); runCounters();
     window.scrollTo(0, 0);
   }
@@ -928,9 +1140,19 @@ window.PROVERBS = [
   var mb = $("menuBtn"); if (mb) mb.addEventListener("click", function () { var o = document.body.classList.toggle("menu-open"); mb.setAttribute("aria-expanded", String(o)); });
   var pr = $("prog");
   window.addEventListener("scroll", function () { var h = document.documentElement.scrollHeight - window.innerHeight; if (pr) pr.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%"; document.body.classList.toggle("scrolled", window.scrollY > 40); }, { passive: true });
+  (function () {
+    var cb = $("cineBtn"), root = document.documentElement;
+    function set(on) { document.documentElement.classList.toggle("cine-on", on); document.body.classList.toggle("cine", on); cb.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("ta_cine", on ? "1" : "0"); } catch (e) {} }
+    function mv(x, y) { root.style.setProperty("--cx", x + "px"); root.style.setProperty("--cy", y + "px"); }
+    window.addEventListener("pointermove", function (e) { mv(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener("touchmove", function (e) { if (e.touches[0]) mv(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    cb.addEventListener("click", function () { set(!document.body.classList.contains("cine")); });
+    var saved = null; try { saved = localStorage.getItem("ta_cine"); } catch (e) {}
+    if (saved === "1") set(true);
+  })();
   updateBadge();
   window.addEventListener("load", route);
-  window.__app = { norm: norm, filterSites: filterSites, validateSuggestion: validateSuggestion, scoreQuiz: scoreQuiz, sortedTimeline: sortedTimeline, nearestEvents: nearestEvents,
+  window.__app = { weekSite: weekSite, maskFor: maskFor, GEO: GEO,  norm: norm, filterSites: filterSites, validateSuggestion: validateSuggestion, scoreQuiz: scoreQuiz, sortedTimeline: sortedTimeline, nearestEvents: nearestEvents,
     pickRandom: pickRandom, placeOfDay: placeOfDay, groupByRegion: groupByRegion, stats: stats, badges: badges, toggleIn: toggleIn, has: has, K: K, route: route, verdict: verdict };
 })();
 
