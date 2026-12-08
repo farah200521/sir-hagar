@@ -782,7 +782,16 @@ window.PROVERBS = [
       '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '">فيسبوك</a>' +
       (navigator.share ? '<button type="button" data-nshare="' + s.id + '">مشاركة...</button>' : '') + '</div>';
   }
-  function weekSite() { var d = Math.floor((Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000 + 3) / 7); return SITES[d % SITES.length]; }
+  function weekSite() {
+    // سر الأسبوع = أحدث مكان تاريخ نشره وصل (بيتغيّر لوحده يوم كل نشر جديد)، ولو مفيش تواريخ نشر بنرجع للدوران الأسبوعي القديم.
+    var dated = SITES.filter(function (s) { return s.from; });
+    if (dated.length) {
+      var latest = dated.reduce(function (a, b) { return String(b.from) >= String(a.from) ? b : a; });
+      if (new Date(latest.from + "T00:00:00") <= new Date()) return latest;
+    }
+    var d = Math.floor((Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000 + 3) / 7);
+    return SITES[d % SITES.length];
+  }
   function narration(s) { return s.name + ". " + s.summary + " " + s.facts.join(" ") + " " + s.unverified; }
   function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
   function speakSite(s, btn) {
@@ -1159,4 +1168,4 @@ window.PROVERBS = [
 </script>
 
 </body>
-</html>
+ </html>
